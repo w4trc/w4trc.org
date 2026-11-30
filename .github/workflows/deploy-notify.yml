@@ -1,0 +1,21 @@
+name: Deploy Notification
+
+on: [deployment_status]
+
+jobs:
+  notify:
+    if: |
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pushover notification
+        run: |
+          curl -s \
+            --form-string "token=${{ secrets.PUSHOVER_APP_TOKEN }}" \
+            --form-string "user=${{ secrets.PUSHOVER_USER_KEY }}" \
+            --form-string "title=w4trc.org Deployed ✅" \
+            --form-string "message=Build finished — site is live." \
+            --form-string "url=https://w4trc.org" \
+            --form-string "url_title=Open Site" \
+            https://api.pushover.net/1/messages.json
