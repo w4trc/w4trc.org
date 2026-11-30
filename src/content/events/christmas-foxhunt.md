@@ -3,16 +3,16 @@ title: "Christmas Fox Hunt"
 date: "2026-12-19T15:00:00"
 endDate: "2026-12-19T17:00:00"
 location: Kingsport, TN
-summary: Santa's lost — help save Christmas with radio direction finding
-meta_description: "Help Santa find his way home! Join KARC's Christmas fox hunt in Kingsport, TN on Dec 19. Track the hidden transmitter on 2 meters. No license needed."
+summary: Santa's sleigh is lost in Kingsport — help track it down with radio direction finding
+meta_description: "Santa's sleigh is lost in Kingsport! Join KARC's Christmas fox hunt Dec 19. Track Santa's distress signal on 2 meters. No license needed."
 cover: /images/activities/fox-hunting/christmas-fox-hunt.png
 featured: true
 noindex: false
 ---
 
-Our December fox hunt gets a holiday twist — **Santa Claus is on the air and he needs your help.**
+Our December fox hunt gets a holiday twist — **Santa's sleigh is lost in Kingsport, and he's transmitting from it asking for help.**
 
-The big man's sleigh navigation went haywire somewhere in Kingsport, and he's transmitting on amateur radio until someone tracks him down. Follow his voice, the sleigh bells, and a few festive clues to save Christmas.
+The big man's sleigh navigation went haywire somewhere in town, and he's on the air calling for assistance. Follow his voice, the sleigh bells, and a few festive clues to track down the sleigh and save Christmas.
 
 ## How It Works
 
@@ -20,9 +20,9 @@ The big man's sleigh navigation went haywire somewhere in Kingsport, and he's tr
   - **146.535 MHz — 5 W** (Santa's voice + sleigh bells)
   - **146.595 MHz — 700 mW** (your close-in finisher)
 - 🕑 **Check-ins** begin at **2:45 PM** on the **W4TRC repeater (146.970 MHz, PL 123.0)**
-- 🎅 Santa goes live at **3:00 PM** and transmits throughout the hunt
-- 🔔 Sleigh bells loop between Santa's messages — follow the sound
-- 🎁 First hunter to find the fox gets bragging rights and a holiday surprise
+- 🎅 The fox goes live at **3:00 PM** with Santa's voice and sleigh bells
+- 🔔 Sleigh bells loop between messages — follow the sound
+- 🎁 First hunter to locate the sleigh gets bragging rights and a holiday surprise
 
 ## Who Can Participate?
 
@@ -36,7 +36,7 @@ Chat with fellow hunters on the **W4TRC repeater (146.970 MHz)** during the hunt
 
 ## After the Hunt
 
-Found the fox? Stick around to help guide other hunters in, swap stories, and claim your prize. 
+Found the sleigh? Stick around to help guide other hunters in, swap stories, and claim your prize. 
 
 ---
 
