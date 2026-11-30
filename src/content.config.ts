@@ -9,6 +9,8 @@ const events = defineCollection({
     endDate: z.string().optional(),
     location: z.string().optional(),
     summary: z.string().optional(),
+    /** Longer description for search results and link previews (120-160 characters); falls back to summary */
+    meta_description: z.string().optional(),
     cover: z.string().optional(),
     url: z.string().optional(),
     rsvpUrl: z.string().optional(),

@@ -7,6 +7,8 @@ import Footer from "@/partials/Footer.astro";
 import Header from "@/partials/Header.astro";
 import "@/styles/main.css";
 import { AstroFont } from "astro-font";
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import { ClientRouter } from "astro:transitions";
 import Announcement from "./helpers/Announcement.astro";
 import "@/styles/global.css";
@@ -69,7 +71,27 @@ const canonicalUrl = canonical ?? (noindex ? undefined : pageUrl);
 
 const absolute = (src: string) =>
   /^https?:\/\//.test(src) ? src : `${config.site.base_url}${src}`;
-const ogImage = absolute(image ? image : config.metadata.meta_image);
+// Social cards want 1200x630 and a small file. Local images in /public/images
+// are cropped and recompressed to a JPEG; anything else is used as-is.
+const ogSource = image ? image : config.metadata.meta_image;
+const localImages = import.meta.glob<{ default: ImageMetadata }>(
+  "/public/images/**/*.{jpeg,jpg,png,webp}",
+);
+const localOg = localImages[`/public${ogSource}`];
+const ogImage = localOg
+  ? absolute(
+      (
+        await getImage({
+          src: (await localOg()).default,
+          width: 1200,
+          height: 630,
+          fit: "cover",
+          format: "jpeg",
+          quality: 80,
+        })
+      ).src,
+    )
+  : absolute(ogSource);
 
 // Escape "<" so content can never close the script tag early.
 const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
@@ -176,6 +198,7 @@ const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
       )}
     />
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Kingsport Amateur Radio Club (W4TRC)" />
     <meta property="og:url" content={canonicalUrl ?? pageUrl} />
 
     <!-- twitter-title -->
@@ -196,6 +219,8 @@ const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
 
     <!-- og-image -->
     <meta property="og:image" content={ogImage} />
+    {localOg && <meta property="og:image:width" content="1200" />}
+    {localOg && <meta property="og:image:height" content="630" />}
 
     <!-- twitter-image -->
     <meta name="twitter:image" content={ogImage} />

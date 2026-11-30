@@ -4,6 +4,7 @@ date: "2026-12-19T15:00:00"
 endDate: "2026-12-19T17:00:00"
 location: Kingsport, TN
 summary: Santa's lost — help save Christmas with radio direction finding
+meta_description: "Help Santa find his way home! Join KARC's Christmas fox hunt in Kingsport, TN on Dec 19. Track the hidden transmitter on 2 meters. No license needed."
 cover: /images/activities/fox-hunting/christmas-fox-hunt.png
 featured: true
 noindex: false

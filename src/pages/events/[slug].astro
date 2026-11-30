@@ -88,7 +88,7 @@ const eventJsonLd =
 <Base
   title={data.title}
   meta_title={`KARC - ${data.title}`}
-  description={data.summary}
+  description={data.meta_description ?? data.summary}
   image={data.cover}
   noindex={data.noindex}
   jsonLd={eventJsonLd}
