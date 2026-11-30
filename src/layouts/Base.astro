@@ -35,6 +35,8 @@ export interface Props {
   meta_title?: string;
   description?: string;
   image?: string;
+  /** Alt text for the social card image; defaults to the page title */
+  imageAlt?: string;
   noindex?: boolean;
   canonical?: string;
   /** Open Graph type: "article" for posts, "website" otherwise */
@@ -49,6 +51,7 @@ const {
   meta_title,
   description,
   image,
+  imageAlt,
   noindex,
   canonical,
   ogType = "website",
@@ -92,6 +95,8 @@ const ogImage = localOg
       ).src,
     )
   : absolute(ogSource);
+const siteName = "Kingsport Amateur Radio Club (W4TRC)";
+const ogImageAlt = plainify(imageAlt ?? (image && title ? title : siteName));
 
 // Escape "<" so content can never close the script tag early.
 const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
@@ -198,7 +203,7 @@ const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
       )}
     />
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Kingsport Amateur Radio Club (W4TRC)" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:url" content={canonicalUrl ?? pageUrl} />
 
     <!-- twitter-title -->
@@ -221,9 +226,11 @@ const jsonLdHtml = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : un
     <meta property="og:image" content={ogImage} />
     {localOg && <meta property="og:image:width" content="1200" />}
     {localOg && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- twitter-image -->
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- structured data -->
