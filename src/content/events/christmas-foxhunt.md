@@ -4,7 +4,7 @@ date: "2026-12-19T15:00:00"
 endDate: "2026-12-19T17:00:00"
 location: Kingsport, TN
 summary: Santa's lost — help save Christmas with radio direction finding
-cover: /images/activities/FoxHunt.png
+cover: /images/activities/fox-hunting/christmas-fox-hunt.png
 featured: true
 noindex: false
 ---
@@ -35,7 +35,7 @@ Chat with fellow hunters on the **W4TRC repeater (146.970 MHz)** during the hunt
 
 ## After the Hunt
 
-Found the fox? Stick around to help guide other hunters in, swap stories, and claim your prize. Hiders — please submit results using the [Post Fox Hunt Form](https://forms.gle/fYNwdUsueAcKeyvM9).
+Found the fox? Stick around to help guide other hunters in, swap stories, and claim your prize. 
 
 ---
 
