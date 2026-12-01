@@ -1,23 +1,38 @@
 name: Deploy Notification
 
-on: [deployment_status]
+# Cloudflare Workers Builds reports to GitHub as a check run
+# ("Workers Builds: w4trc-org"), not as a GitHub Deployment, so we listen
+# for that check finishing on main.
+on:
+  check_run:
+    types: [completed]
+
+permissions:
+  contents: read
 
 jobs:
   notify:
     if: |
-      github.event.deployment_status.state == 'success' &&
-      github.event.deployment.environment == 'Production'
+      github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
+      github.event.check_run.name == 'Workers Builds: w4trc-org' &&
+      github.event.check_run.conclusion == 'success' &&
+      github.event.check_run.check_suite.head_branch == 'main'
     runs-on: ubuntu-latest
     steps:
       - name: Pushover notification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.check_run.head_sha }}
+          PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+          PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
         run: |
-          COMMIT_MSG="${{ github.event.deployment.description }}"
+          COMMIT_MSG=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}" --jq '.commit.message | split("\n")[0]' || true)
           if [ -z "$COMMIT_MSG" ]; then
             COMMIT_MSG="Build finished — site is live."
           fi
-          curl -s \
-            --form-string "token=${{ secrets.PUSHOVER_APP_TOKEN }}" \
-            --form-string "user=${{ secrets.PUSHOVER_USER_KEY }}" \
+          curl -sS --fail \
+            --form-string "token=${PUSHOVER_APP_TOKEN}" \
+            --form-string "user=${PUSHOVER_USER_KEY}" \
             --form-string "title=w4trc.org Deployed ✅" \
             --form-string "message=${COMMIT_MSG}" \
             --form-string "url=https://w4trc.org" \
