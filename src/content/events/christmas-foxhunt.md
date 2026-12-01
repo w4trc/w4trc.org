@@ -5,7 +5,7 @@ endDate: "2026-12-19T17:00:00"
 location: Kingsport, TN
 summary: Santa's sleigh is lost in Kingsport — help track it down with radio direction finding
 meta_description: "Santa's sleigh is lost in Kingsport! Join KARC's Christmas fox hunt Dec 19. Track Santa's distress signal on 2 meters. No license needed."
-cover: /images/activities/fox-hunting/christmas-fox-hunt.png
+cover: /images/activities/fox-hunting/ChristmasFoxHunt.webp
 featured: true
 noindex: false
 ---
