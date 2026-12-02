@@ -1,57 +1,238 @@
 ---
-import ImageMod from "@/components/ImageMod.astro";
 import repeaters from "@/data/repeaters.json";
 
 const isOnAir = repeaters.status?.onAir !== false;
 
 const hero = {
   background: "/images/home/hero-mountains.webp",
-  logo: "/images/home/karc-logo.webp",
-  title: "Kingsport Amateur Radio Club",
+  callsign: "W4TRC",
   subtitle:
-    "ARRL-affiliated amateur radio club serving the Tri-Cities (Kingsport • Johnson City • Bristol). Public service, education, emergency comms, and plenty of fun on the air.",
+    "Hams on the air across Kingsport, Johnson City, and Bristol since 1947. Monthly meetings, a Sunday night net, Field Day, and help getting your license.",
   buttons: [
-    { label: "Join / Renew", link: "/join/", primary: true },
-    { label: "Get Licensed", link: "/resources/license-testing/", primary: false },
-    { label: "Our Repeaters", link: "/repeaters/", primary: false },
+    { label: "Join or renew", link: "/join/", primary: true },
+    { label: "Get licensed", link: "/resources/license-testing/", primary: false },
+    { label: "Our repeaters", link: "/repeaters/", primary: false },
   ],
 };
+
+// Rings spread from a point on the foreground treeline of the photo.
+// Coordinates are in the photo's own 1920x960 space; the SVG uses the same
+// viewBox and the same crop as the <img>, so the rings stay pinned to the
+// ridge at any screen size.
+const origin = { x: 1440, y: 640 };
+const radii = [90, 190, 310, 450, 610, 790, 990];
+const ring = (r: number) =>
+  `M ${origin.x - r} ${origin.y} A ${r} ${r} 0 0 1 ${origin.x + r} ${origin.y}`;
 ---
 
-<!-- HERO -->
-<section
-  class="hero-heroimg hero-home relative w-full bg-cover bg-center"
-  style={`background-image:url('${hero.background}')`}
->
-  <div class="w-full max-w-[1400px] mx-auto px-6">
-    {/* 208px file shown at 104px, sharp on high-DPI screens */}
-    <ImageMod
-      src={hero.logo}
-      alt="Kingsport Amateur Radio Club logo"
-      class="hero-logo-big mx-auto mb-8"
-      width={208}
-      height={208}
-      format="webp"
-      loading="eager"
-      fetchpriority="high"
-    />
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <img
+    class="home-hero__photo"
+    src={hero.background}
+    alt=""
+    width="1920"
+    height="960"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
 
-    <p class="hero-eyebrow">
-      <span class:list={["live-dot", !isOnAir && "is-off"]} aria-hidden="true"></span>
-      <span><b>W4TRC</b> · Kingsport, TN · Since 1947</span>
-    </p>
+  {/* Desktop crops the photo centered, phones crop it to the right edge
+       (where the ring origin is); each ring layer matches one crop. */}
+  {[
+    { cls: "is-wide", fit: "xMidYMid slice" },
+    { cls: "is-narrow", fit: "xMaxYMid slice" },
+  ].map((v) => (
+    <svg
+      class:list={["home-hero__rings", v.cls]}
+      viewBox="0 0 1920 960"
+      preserveAspectRatio={v.fit}
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* fades each ring out as it reaches the treeline, in photo space */}
+      <defs>
+        <linearGradient id={`ring-fade-${v.cls}`} gradientUnits="userSpaceOnUse" x1="0" y1={origin.y - 150} x2="0" y2={origin.y + 10}>
+          <stop offset="0" stop-color="#f5a524" />
+          <stop offset="1" stop-color="#f5a524" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      {radii.map((r, i) => (
+        <path
+          d={ring(r)}
+          stroke={`url(#ring-fade-${v.cls})`}
+          style={`--i:${i}; --o:${(0.75 - i * 0.09).toFixed(2)}`}
+        />
+      ))}
+      <circle class:list={["home-hero__origin", !isOnAir && "is-off"]} cx={origin.x} cy={origin.y} r="7" />
+    </svg>
+  ))}
 
-    <h1>{hero.title}</h1>
-    <p>{hero.subtitle}</p>
+  <div class="home-hero__inner container max-w-[1400px] px-6 mx-auto">
+    <p class="home-hero__call">{hero.callsign}</p>
+    <h1 id="home-hero-title" class="home-hero__title">
+      Kingsport Amateur <br class="max-sm:hidden" />Radio Club
+    </h1>
+    <p class="home-hero__lede">{hero.subtitle}</p>
 
-    <div class="hero-ctas">
+    <div class="home-hero__ctas">
       {hero.buttons.map((btn) => (
         <a class={`cta-big ${btn.primary ? "cta-primary" : "cta-outline"}`} href={btn.link}>
           {btn.label}
-          {btn.primary && <span aria-hidden="true">→</span>}
         </a>
       ))}
     </div>
   </div>
 </section>
-<!-- /HERO -->
+
+<style>
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, 84svh, 840px);
+    padding: 6rem 0 9rem;
+    background-color: var(--w4-surface-2);
+  }
+
+  .home-hero__photo,
+  .home-hero__rings {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+  }
+  /* rings paint above the darkening overlay so they stay visible on phones */
+  .home-hero__rings {
+    z-index: -1;
+  }
+  .home-hero__photo {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* darken behind the text, fade the bottom into the page */
+  .home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, transparent 45%, var(--w4-bg) 100%),
+      linear-gradient(90deg, rgba(7, 11, 20, 0.88) 0%, rgba(7, 11, 20, 0.55) 45%, rgba(7, 11, 20, 0.05) 75%);
+  }
+
+  .home-hero__rings path {
+    fill: none;
+    stroke-width: 1.6;
+    vector-effect: non-scaling-stroke;
+    opacity: var(--o);
+    transform-box: view-box;
+    transform-origin: 1440px 640px;
+    animation: ring-out 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(0.25s + var(--i) * 0.12s);
+  }
+  .home-hero__origin {
+    fill: #34d399;
+    stroke: rgba(7, 11, 20, 0.8);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .home-hero__origin.is-off {
+    fill: #f87171;
+  }
+
+  .home-hero__rings.is-narrow {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    /* text sits over the rings here, so keep them quiet */
+    .home-hero__rings.is-narrow {
+      display: block;
+      opacity: 0.45;
+    }
+    .home-hero__rings.is-narrow .home-hero__origin {
+      display: none;
+    }
+  }
+
+  @keyframes ring-out {
+    from {
+      transform: scale(0.15);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: var(--o);
+    }
+  }
+
+  .home-hero__inner {
+    width: 100%;
+    text-align: left;
+  }
+
+  .home-hero__call {
+    margin: 0 0 1rem;
+    font-family: var(--font-secondary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--w4-accent);
+  }
+
+  .home-hero__title {
+    margin: 0;
+    max-width: 16ch;
+    font-family: var(--font-secondary);
+    font-size: clamp(2.75rem, 6.4vw, 5.75rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .home-hero__lede {
+    margin: 1.5rem 0 0;
+    max-width: 46ch;
+    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+    line-height: 1.6;
+    color: rgba(231, 233, 239, 0.86);
+  }
+
+  .home-hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  /* phones: keep the ring origin in frame, which sits right of center */
+  @media (max-width: 767px) {
+    .home-hero {
+      align-items: flex-end;
+      padding-top: 9rem;
+    }
+    .home-hero__photo {
+      object-position: right center;
+    }
+    .home-hero__rings.is-wide {
+      display: none;
+    }
+    .home-hero::before {
+      background:
+        linear-gradient(180deg, rgba(7, 11, 20, 0.15) 0%, rgba(7, 11, 20, 0.7) 50%, var(--w4-bg) 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero__rings path {
+      animation: none;
+    }
+  }
+</style>
