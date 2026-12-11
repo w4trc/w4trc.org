@@ -83,6 +83,27 @@ const organization = {
   <HeroBanner />
   <OnAirStrip />
 
+  <!-- 80TH ANNIVERSARY -->
+  <section class="pb-0!">
+    <div class="container max-w-[1400px] px-6 mx-auto">
+      <a href="/80/" class="anniv-banner w4-card group flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 p-6! sm:p-8!">
+        <span aria-hidden="true" class="anniv-banner-num">80</span>
+        <span class="flex-1">
+          <span class="eyebrow block">1947 – 2027</span>
+          <span class="block mt-1 text-2xl font-semibold text-white group-hover:text-(--w4-accent) transition-colors">
+            KARC turns 80 in 2027
+          </span>
+          <span class="block mt-2 text-(--w4-ink-muted)">
+            Eight decades of W4TRC, from the 1947 ARRL affiliation to the repeaters on Bays Mountain. Read the story and help us fill in the gaps.
+          </span>
+        </span>
+        <span class="btn btn-primary shrink-0 self-start sm:self-center">
+          Our 80-year history <span aria-hidden="true" class="ml-1">→</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
   <!-- NEXT MEETING + UPCOMING EVENTS -->
   <section>
     <div class="container max-w-[1400px] px-6 mx-auto grid gap-10 lg:grid-cols-2 items-start">
@@ -247,3 +268,25 @@ const organization = {
     </div>
   </section>
 </Base>
+
+<style>
+  .anniv-banner {
+    background:
+      radial-gradient(28rem 12rem at 0% 50%, rgba(245, 165, 36, 0.16), transparent 70%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+      var(--w4-surface-solid);
+    border-color: rgba(245, 165, 36, 0.3);
+  }
+  .anniv-banner-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(4rem, 10vw, 6rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--w4-accent);
+    background: linear-gradient(180deg, rgba(245, 165, 36, 0.35), rgba(245, 165, 36, 0));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+</style>

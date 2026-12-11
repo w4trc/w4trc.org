@@ -1,0 +1,358 @@
+---
+// 80th anniversary page (1947–2027). Every fact here comes from material
+// already on the site: the About page, the Repeater History article by
+// W3KPT and K4DR, and the former-presidents list. Add new history only
+// when a member can source it (minutes, Zero-Beat issues, photos).
+import PageHero from "@/components/PageHero.astro";
+import Base from "@/layouts/Base.astro";
+import presidents from "@/data/former-presidents.json";
+
+const title = "80 Years of KARC";
+const meta_title = "KARC - 80 Years (1947–2027)";
+const description =
+  "The Kingsport Amateur Radio Club turns 80 in 2027. A look back at eight decades of W4TRC, from the 1947 ARRL affiliation to the repeaters on Bays Mountain today.";
+const image = "/images/hero-mountains.jpg";
+
+const FOUNDED = 1947;
+const ANNIVERSARY = FOUNDED + 80;
+const REPEATER_ON_AIR = 1973;
+const ON_146_97 = 1976;
+
+// Presidents: "CALL - Name" -> { call, name, years, start }
+const leaders = presidents.map((p) => {
+  const [call, ...rest] = p.name.split(" - ");
+  const start = Number(String(p.years).match(/\d{4}/)?.[0] ?? 0);
+  return { call: call.trim(), name: rest.join(" - ").trim(), years: p.years, start };
+});
+
+// Group by decade, oldest first.
+const decades = [...new Set(leaders.map((l) => Math.floor(l.start / 10) * 10))]
+  .sort((a, b) => a - b)
+  .map((d) => ({
+    label: `${d}s`,
+    people: leaders.filter((l) => Math.floor(l.start / 10) * 10 === d).sort((a, b) => a.start - b.start),
+  }));
+
+const stats = [
+  { value: "80", label: "years affiliated with the ARRL" },
+  { value: String(ANNIVERSARY - REPEATER_ON_AIR), label: "years of the W4TRC repeater" },
+  { value: String(ANNIVERSARY - ON_146_97), label: "years on 146.97 MHz" },
+  { value: "70+", label: "members today" },
+];
+
+type Milestone = { when: string; title: string; body: string };
+const eras: { name: string; range: string; items: Milestone[] }[] = [
+  {
+    name: "The founding",
+    range: "1940s",
+    items: [
+      {
+        when: "October 2, 1947",
+        title: "Affiliated with the ARRL",
+        body: "Veteran amateur radio operators wanted a club where everyone was welcome to gather, enjoy fellowship, and advance the art of radio. The Kingsport Amateur Radio Club was affiliated with the American Radio Relay League that fall.",
+      },
+      {
+        when: "1948",
+        title: "First president on record",
+        body: "Jim Litton, W4LNF, led the club through 1948 and 1949, the first name on a list of presidents that now runs unbroken to today.",
+      },
+    ],
+  },
+  {
+    name: "Lunchboxes and Eastman",
+    range: "1950s – 1960s",
+    items: [
+      {
+        when: "1950s",
+        title: "AM on 2 and 6 meters",
+        body: "Local VHF activity was mostly low-power AM from Heathkit “lunchbox” transceivers. CW and sideband operators used HF rigs with converters, and horizontal antennas were the norm.",
+      },
+      {
+        when: "1953",
+        title: "The Bays Mountain Radio Club",
+        body: "KARC members working at Eastman helped start a sister club, the Bays Mountain Radio Club. In the 1970s the two clubs merged as KARC/BMRC.",
+      },
+      {
+        when: "1960s",
+        title: "FM arrives",
+        body: "Surplus commercial gear pulled from police cars and delivery trucks was converted to 2 meters. Nearly all FM activity was simplex, mostly on 146.52 and 146.94 MHz.",
+      },
+    ],
+  },
+  {
+    name: "A repeater of our own",
+    range: "1970s",
+    items: [
+      {
+        when: "February 10, 1972",
+        title: "The motion",
+        body: "Roy Hill, W4PID, moved and John Sanders, WB4ANX, seconded that the club take on a 2 meter FM repeater. Holston Valley Community Hospital offered its rooftop at no cost.",
+      },
+      {
+        when: "November 1972",
+        title: "Thirty hams, twenty dollars each",
+        body: "Dr. Forrest Pilgrim, W4JD, reported that a ready-made Standard repeater cost $640. If 30 hams chipped in $20 apiece the club could buy it. There was enough interest.",
+      },
+      {
+        when: "December 14, 1972",
+        title: "Licensed as W4TRC",
+        body: "J.D. Hattaway, WA4BXZ, announced the FCC license. Repeaters didn’t get separate calls yet, so it went on under the club call.",
+      },
+      {
+        when: "February 8, 1973",
+        title: "On the air",
+        body: "Charlie Benedict, WB4FVM, reported the machine “on the air and operating nicely” on 146.82 out, 146.22 in: “the 22/82 repeater.” Later that year the FCC required WR calls, and it became WR4AGE.",
+      },
+      {
+        when: "Mid-1970s",
+        title: "Autopatch",
+        body: "Members could dial local phone numbers from their radios through the repeater. Before cell phones reached the area it was a real safety tool for reporting emergencies.",
+      },
+      {
+        when: "December 11, 1975",
+        title: "Up the mountain",
+        body: "The club voted to move the repeater permanently to Bays Knob, where George DeVault, WA4IVG, offered tower space and power at Holston Valley Broadcasting. By May 1976 it was on 146.97 MHz, where it still is.",
+      },
+      {
+        when: "May 1978",
+        title: "Back to W4TRC/R",
+        body: "The FCC dropped WR calls and the club machine went back to its owner’s call.",
+      },
+    ],
+  },
+  {
+    name: "New bands, new modes",
+    range: "2000s – 2010s",
+    items: [
+      {
+        when: "Around 2010",
+        title: "W4TRC on 440",
+        body: "A 443.325 MHz repeater joined the 2 meter machine at Bays Knob. Member donations later bought Yaesu Fusion repeaters for both bands. Standard, maker of the 1973 machine, had by then become part of Yaesu.",
+      },
+    ],
+  },
+  {
+    name: "Rebuilding the site",
+    range: "2019 – 2022",
+    items: [
+      {
+        when: "Around 2019",
+        title: "A new home on the ridge",
+        body: "When the broadcast building filled up, Gary Churchwell, K4NRI, offered space less than 500 feet away. It was the same spot where Eddie Palmer, K4LSP (later K4JP), ran the first 2 meter repeater on the mountain.",
+      },
+      {
+        when: "Late 2021",
+        title: "A 65-foot tower",
+        body: "Chris Early, N6MMX, funded a new tower, and the club paid for the erection and building upgrades. The antennas were back above the treeline.",
+      },
+      {
+        when: "Spring 2022",
+        title: "One antenna, two bands",
+        body: "The 440 repeater was diplexed into the new dual-band antenna, which made its coverage much better.",
+      },
+    ],
+  },
+  {
+    name: "Today",
+    range: "2020s",
+    items: [
+      {
+        when: "Now",
+        title: "Still on the air",
+        body: "Over 70 members across the Tri-Cities. A Sunday night net on 146.970. Monthly meetings, Parks and Summits on the Air, fox hunts, winter and summer Field Day, the N4I special event station at the Netherland Inn, and license testing for the next generation.",
+      },
+    ],
+  },
+];
+---
+
+<Base title={title} meta_title={meta_title} description={description} image={image}>
+  <PageHero
+    eyebrow={`${FOUNDED} – ${ANNIVERSARY}`}
+    title={title}
+    subtitle="Eight decades of fellowship, public service, and the art of radio in Kingsport and the Tri-Cities."
+    image={image}
+  >
+    <p slot="media" aria-hidden="true" class="anniv-numeral">80</p>
+  </PageHero>
+
+  <!-- INTRO + STATS -->
+  <section class="section-md">
+    <div class="max-w-[1100px] mx-auto px-6">
+      <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr] items-start">
+        <div class="content">
+          <h2>Since October 2, 1947</h2>
+          <p>
+            A group of local veterans who were licensed hams started a club so that anyone could come
+            learn, build, and get on the air. Eighty years later that’s still the idea. The equipment
+            changed from Heathkit lunchboxes to Fusion repeaters, and the club moved from a hospital
+            rooftop to a tower on Bays Mountain, but members still help each other learn and still
+            serve the community.
+          </p>
+          <p>
+            This page collects what we know of that history. Much of the club’s early paper record was
+            lost when stored newsletters and minutes were damaged by water, so if you have photos,
+            old Zero-Beat issues, or stories, we’d love to add them.
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-4">
+          {stats.map((s) => (
+            <div class="w4-card p-5!">
+              <dt class="sr-only">{s.label}</dt>
+              <dd>
+                <span class="block font-mono text-4xl font-semibold text-(--w4-accent) leading-none">{s.value}</span>
+                <span class="block mt-2 text-sm text-(--w4-ink-muted)">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section-md pt-0!">
+    <div class="max-w-[1100px] mx-auto px-6">
+      <h2 class="section-title" id="timeline">Eight decades on the air</h2>
+
+      <ol class="anniv-timeline mt-8">
+        {eras.map((era) => (
+          <li class="anniv-era">
+            <div class="anniv-era-head">
+              <span class="eyebrow">{era.range}</span>
+              <h3 class="text-2xl font-semibold text-white mt-1">{era.name}</h3>
+            </div>
+            <ol class="mt-4 space-y-4">
+              {era.items.map((m) => (
+                <li class="anniv-item w4-card p-5!">
+                  <p class="font-mono text-xs uppercase tracking-[0.12em] text-(--w4-accent-soft)!">{m.when}</p>
+                  <p class="mt-1 text-lg font-semibold text-white!">{m.title}</p>
+                  <p class="mt-2 text-[0.95rem] leading-relaxed">{m.body}</p>
+                </li>
+              ))}
+            </ol>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-8 text-sm text-(--w4-ink-muted)">
+        The repeater story is told in full, with photos, in
+        <a class="text-(--w4-accent) hover:underline underline-offset-4" href="/repeaters/history/">History of the Club Machines</a>
+        by George DeVault (W3KPT) and David Rotenberry (K4DR).
+      </p>
+    </div>
+  </section>
+
+  <!-- PRESIDENTS BY DECADE -->
+  <section class="section-md pt-0!">
+    <div class="max-w-[1100px] mx-auto px-6">
+      <h2 class="section-title" id="presidents">The people who led it</h2>
+      <p class="text-(--w4-ink-muted) max-w-2xl">
+        Every president from 1948 to today. Some served more than once.
+      </p>
+
+      <div class="grid gap-4 mt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {decades.map((d) => (
+          <div class="w4-card p-5!">
+            <p class="font-mono text-sm font-semibold text-(--w4-accent)!">{d.label}</p>
+            <ul class="mt-3 space-y-2">
+              {d.people.map((p) => (
+                <li class="text-sm leading-snug">
+                  <span class="text-white">{p.name}</span>
+                  <span class="block font-mono text-xs text-(--w4-ink-faint)">{p.call} · {p.years}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-4 text-xs text-(--w4-ink-faint)">President list provided by KI4AAU, David Gulley.</p>
+    </div>
+  </section>
+
+  <!-- REMEMBRANCE + CALL FOR HISTORY -->
+  <section class="section-md pt-0!">
+    <div class="max-w-[1100px] mx-auto px-6 grid gap-6 md:grid-cols-2">
+      <div class="meeting-box">
+        <p class="eyebrow">Remembering</p>
+        <h2 class="text-2xl font-semibold text-white mt-2">Silent Keys</h2>
+        <p class="mt-3">
+          Eighty years of a club is eighty years of its members. We remember the operators who built
+          it and are no longer on the air.
+        </p>
+        <a class="btn btn-outline-primary mt-5" href="/resources/silent-keys/">Silent Keys</a>
+      </div>
+
+      <div class="meeting-box">
+        <p class="eyebrow">Help us fill the gaps</p>
+        <h2 class="text-2xl font-semibold text-white mt-2">Share your KARC history</h2>
+        <p class="mt-3">
+          Old photos, QSL cards, Zero-Beat newsletters, Field Day logs, or just a good story. Send them
+          to the officers and we’ll add them here for the anniversary year.
+        </p>
+        <a class="btn btn-primary mt-5" href="/contact/">Contact the Club</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .anniv-numeral {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(6rem, 22vw, 13rem);
+    line-height: 0.85;
+    margin: 0 0 1rem;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--w4-accent);
+    background: linear-gradient(180deg, rgba(245, 165, 36, 0.35), rgba(245, 165, 36, 0));
+    -webkit-background-clip: text;
+    background-clip: text;
+    letter-spacing: -0.04em;
+  }
+
+  .anniv-timeline {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .anniv-timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--w4-accent), rgba(245, 165, 36, 0.08));
+  }
+  .anniv-era + .anniv-era {
+    margin-top: 3rem;
+  }
+  .anniv-era-head {
+    position: relative;
+  }
+  .anniv-era-head::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.75rem + 0.35rem - 6px);
+    top: 0.2rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--w4-bg);
+    border: 2px solid var(--w4-accent);
+    box-shadow: 0 0 0 4px rgba(245, 165, 36, 0.15);
+  }
+
+  @media (min-width: 1024px) {
+    .anniv-era {
+      display: grid;
+      grid-template-columns: 14rem 1fr;
+      gap: 2rem;
+    }
+    .anniv-era > ol {
+      margin-top: 0;
+    }
+  }
+</style>
