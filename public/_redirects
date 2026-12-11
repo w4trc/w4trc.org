@@ -5,3 +5,8 @@
 /donate https://members.w4trc.org/donate 301
 /repeaters/coverage https://coverage.w4trc.org 301
 /repeaters/coverage/ https://coverage.w4trc.org 301
+/officers/president/ /about/#club-officers 301
+/officers/vice-president/ /about/#club-officers 301
+/officers/treasurer/ /about/#club-officers 301
+/officers/secretary/ /about/#club-officers 301
+/officers/trustee/ /about/#club-officers 301

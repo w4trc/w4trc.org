@@ -114,9 +114,13 @@ Details about the event.
 
 Name the file `YYYY-MM-monthly.md` (or similar). The `datetime` field is required.
 
+### Officers (`src/content/officers/`)
+
+Name each file after the officer's callsign in lowercase (`n4jhc.md`), not their role, so moving someone to a new office only means editing `position` and `weight`. The file name becomes the page URL (`/officers/n4jhc/`). `weight` sets the order on the About page: 1 President, 2 Vice-President, 3 Treasurer, 4 Secretary, 5 Trustee. Put headshots in `public/images/officers/` named by callsign, and write the bio as the Markdown body.
+
 ### Other collections
 
-Officers, projects, presentations, activities, the Learn pages, and Silent Keys work the same way. Copy an existing file in the same folder and follow its pattern.
+Projects, presentations, activities, the Learn pages, and Silent Keys work the same way. Copy an existing file in the same folder and follow its pattern.
 
 ### Content guidelines
 

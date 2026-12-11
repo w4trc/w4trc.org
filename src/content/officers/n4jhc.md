@@ -1,10 +1,10 @@
 ---
 title: "Joshua Carmack"
-position: "Repeater Trustee/Webmaster"
+position: "President/Webmaster"
 callsign: "N4JHC"
 photo: "/images/officers/n4jhc.jpg"
 photo_alt: "Joshua Carmack headshot"
-weight: 5
+weight: 1
 ---
 I was born in 1996 in Kingsport, Tennessee, and have lived in the area my entire life. I have been interested in computers for as long as I can remember, starting as early as elementary school. I’ve always enjoyed tinkering, taking things apart, and figuring out how systems work, which eventually led me into a career in information technology.
 
