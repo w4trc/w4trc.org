@@ -7,7 +7,31 @@ image: "/images/activities/fox-hunting/20220320_154046_hu_e6975830e6efc8b2.jpg"
 
 foxhunts:
   year: 2027
-  events: []
+  events:
+    - date: "2027-01-16"
+      time_local: "3:00 PM"
+    - date: "2027-02-20"
+      time_local: "3:00 PM"
+    - date: "2027-03-20"
+      time_local: "3:00 PM"
+    - date: "2027-04-17"
+      time_local: "3:00 PM"
+    - date: "2027-05-15"
+      time_local: "3:00 PM"
+    - date: "2027-06-19"
+      time_local: "3:00 PM"
+    - date: "2027-07-17"
+      time_local: "3:00 PM"
+    - date: "2027-08-21"
+      time_local: "3:00 PM"
+    - date: "2027-09-18"
+      time_local: "3:00 PM"
+    - date: "2027-10-16"
+      time_local: "3:00 PM"
+    - date: "2027-11-20"
+      time_local: "3:00 PM"
+    - date: "2027-12-18"
+      time_local: "3:00 PM"
 ---
 
 ## What is Fox Hunting?
