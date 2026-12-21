@@ -41,18 +41,22 @@ Sign up at **[nets.w4trc.org/signup](https://nets.w4trc.org/signup)**.
 
 ## How to Check In
 
-- When invited by the Net Control Station (NCS), give: **callsign, name, and location** (and “no traffic” or a brief announcement).  
-- Keep transmissions concise; let NCS manage the roster.  
-- If you have an announcement, indicate “with traffic” when checking in.  
-- New hams and visitors are always welcome!
+When net control asks for check-ins, give your **callsign, name and location**. Then say one of these:
+
+- **"In and out"** if you have no traffic.
+- **"Comment"** if you'd like to make a comment.
+- **"Announcement"** if you have an announcement.
+
+Net control comes back to the comments and announcements after everyone has checked in. New hams and visitors are always welcome!
+
+Want to see who has checked in? [Follow the net live](https://nets.w4trc.org/watch) while it's on the air. The page shows the check-in list and has no audio.
 
 ---
 
 ## Net Control Resources
 
-- 📄 **Net Control Script (PDF):**  
-  **[Download the Net Control Script](/files/KARC-Net-Script-20190410.pdf)**
-
+- **[Net Control Script (PDF)](/files/KARC-Net-Script.pdf):** what to say on the air, step by step.
+- **[Live net logger](https://nets.w4trc.org/live):** log check-ins during the net and submit the log at the end.
 
 ---
 
