@@ -11,6 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:pages": "node scripts/check-pages.js",
     "format": "prettier -w ./src"
   },
   "dependencies": {
@@ -36,6 +37,7 @@
     "astro": "7.4.13",
     "eslint": "^9.39.1",
     "pdfkit": "^0.19.1",
+    "playwright-core": "^1.66.1",
     "prettier": "^3.6.2",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.7.1",
