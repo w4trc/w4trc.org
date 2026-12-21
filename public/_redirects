@@ -6,6 +6,9 @@
 /repeaters/coverage https://coverage.w4trc.org 301
 /repeaters/coverage/ https://coverage.w4trc.org 301
 
+# Net script, replaced December 2026
+/files/KARC-Net-Script-20190410.pdf /files/KARC-Net-Script.pdf 301
+
 # 2026 events, archived to archive/2026/events/
 /events/2026-01-17-foxhunt/ /events/ 301
 /events/2026-01-17-foxhunt /events/ 301
