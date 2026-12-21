@@ -50,6 +50,8 @@ The dev server runs at <http://localhost:4321>.
 | `npm run check`   | Type-checks the project and validates content files |
 | `npm run format`  | Formats `src/` with Prettier                        |
 
+After a build, `npm run check:pages` opens every page in Chrome at desktop and phone width and reports unreadable text, sideways scrolling, and missing files. GitHub runs it on every pull request and every push to `main`.
+
 ### Project layout
 
 ```text

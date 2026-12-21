@@ -18,7 +18,7 @@
     "default_theme": "dark"
   },
   "announcement": {
-    "enable": true,
+    "enable": false,
     "content": "<span class='text-center block'>RSVP for our Christmas Party at <a href='https://forms.w4trc.org/christmas-party'>https://forms.w4trc.org/christmas-party</a> · $5 raffle for a $100 gift card!</span>",
     "expire_days": 7,
     "background_color": "linear-gradient(90deg, #065f46, #047857 50%, #065f46)",

@@ -199,6 +199,12 @@
     border-radius: 3px;
     background: linear-gradient(90deg, var(--w4-accent), rgba(245, 165, 36, 0.2));
   }
+  .content h2 {
+    margin-top: 2.75rem;
+  }
+  .content > h2:first-child {
+    margin-top: 0;
+  }
   .content h3 {
     font-size: 1.35rem;
     font-weight: 600;

@@ -1,7 +1,7 @@
 {
   "status": {
     "onAir": true,
-    "message": "UHF #2 (443.175) is currently offline"
+    "message": ""
   },
   "clubOnAir": [
     {
@@ -32,13 +32,13 @@
       "notes": ""
     },
     {
-      "onAir": false,
+      "onAir": true,
       "name": "UHF #2",
       "callsign": "W4TRC",
-      "frequency": "443.175 MHz (+5.0 MHz offset)",
-      "mode": "Yaesu System Fusion (C4FM) Only",
+      "frequency": "443.175 MHz (+5.0 MHz offset) No PL Tone",
+      "mode": "Yaesu System Fusion (C4FM) Digital Only",
       "location": "Bays Mountain, Kingsport TN",
-      "notes": "This repeater will be used for digital including Wires-X coming soon."
+      "notes": "Digital only. Analog FM is not repeated. No PL tone is needed."
     }
   ],
   "comingSoon": [],

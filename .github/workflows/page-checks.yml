@@ -1,0 +1,48 @@
+name: Page Checks
+
+# Builds the site and looks at every page in Chrome for unreadable text,
+# sideways scrolling and missing files (scripts/check-pages.js).
+# This doesn't block the Cloudflare deploy. If main fails, it sends the same
+# kind of Pushover alert as the deploy notification.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: page-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:pages
+
+      - name: Pushover alert
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          PUSHOVER_APP_TOKEN: ${{ secrets.PUSHOVER_APP_TOKEN }}
+          PUSHOVER_USER_KEY: ${{ secrets.PUSHOVER_USER_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sS --fail \
+            --form-string "token=${PUSHOVER_APP_TOKEN}" \
+            --form-string "user=${PUSHOVER_USER_KEY}" \
+            --form-string "title=w4trc.org page check failed ⚠️" \
+            --form-string "message=The build or a page check failed on main. Open the run to see which page." \
+            --form-string "url=${RUN_URL}" \
+            --form-string "url_title=See what failed" \
+            https://api.pushover.net/1/messages.json
