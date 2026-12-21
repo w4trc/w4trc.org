@@ -78,7 +78,7 @@ A popular DIY option is the **2-meter tape-measure Yagi** — inexpensive, porta
 
 ## After the Hunt
 If you were one of the hiders, please submit the event details and results using our  
-📝 **[Post Fox Hunt Form](https://forms.gle/fYNwdUsueAcKeyvM9)**
+📝 **[Post Fox Hunt Form](https://forms.w4trc.org/fox-hunt)**
 
 ## Why Try Fox Hunting?
 - Sharpen your **antenna and signal tracking** skills  
