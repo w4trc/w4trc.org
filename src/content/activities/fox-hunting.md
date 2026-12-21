@@ -56,7 +56,7 @@ It’s a friendly competition that builds skills useful for **search and rescue,
   - Hunters may begin **anywhere** they like.  
   - Many meet informally near **Big Lots (Fort Henry Drive, Kingsport)** before the start.  
 
-The three transmitters are hidden together at the same location, each running at a different frequency and power level. They sound like short electronic beeps or tones, cycling on and off every 30–45 seconds.
+The four transmitters are hidden together at the same location, each running at a different frequency and power level. They sound like short electronic beeps or tones, cycling on and off every 30–45 seconds.
 
 During the hunt, participants are encouraged to **chat on the repeater** for camaraderie and coordination. Occasional hints may be given by the hiders.
 
@@ -78,7 +78,7 @@ A popular DIY option is the **2-meter tape-measure Yagi** — inexpensive, porta
 
 ## After the Hunt
 If you were one of the hiders, please submit the event details and results using our  
-📝 **[Post Fox Hunt Form](https://forms.gle/fYNwdUsueAcKeyvM9)**
+📝 **[Post Fox Hunt Form](https://forms.w4trc.org/fox-hunt)**
 
 ## Why Try Fox Hunting?
 - Sharpen your **antenna and signal tracking** skills  
