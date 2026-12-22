@@ -123,13 +123,14 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     <!-- right-side actions -->
     <div class="order-1 ml-auto flex items-center gap-3 lg:order-2 lg:ml-0">
       {settings.search && (
-        <button
-          class="border-border text-text-dark hover:text-primary dark:border-darkmode-border mr-5 inline-block border-r pr-5 text-xl dark:text-white dark:hover:text-darkmode-primary"
-          aria-label="search"
-          data-search-trigger
+        <a
+          class="flex h-10 w-10 items-center justify-center rounded-full text-xl text-white/75 transition hover:bg-white/[.06] hover:text-white aria-[current=page]:text-(--w4-accent)"
+          href="/search/"
+          aria-label="Search"
+          aria-current={isActive("/search/") ? "page" : undefined}
         >
-          <IoSearch />
-        </button>
+          <IoSearch aria-hidden="true" />
+        </a>
       )}
       <ThemeSwitcher />
       <!-- desktop CTA (visible on lg+) -->
