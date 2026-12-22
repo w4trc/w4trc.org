@@ -12,6 +12,11 @@ const latestPosts = (await getCollection("posts", ({ data }) => !data.draft))
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
   .slice(0, 3);
 
+// Beginner guides, in the same order as the Learn page
+const guides = (await getCollection("learn")).sort(
+  (a, b) => (a.data.weight ?? 999) - (b.data.weight ?? 999) || a.data.title.localeCompare(b.data.title)
+);
+
 const programs = [
   {
     title: "Meetings",
@@ -95,6 +100,33 @@ const organization = {
         calendarHref="/events/"
         gridClass="grid gap-6 mt-6"
       />
+    </div>
+  </section>
+
+  <!-- NEW TO HAM RADIO -->
+  <section>
+    <div class="container max-w-[1400px] px-6 mx-auto">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow mb-2">Start here</p>
+          <h2 class="section-title mb-0! before:hidden">New to Ham Radio?</h2>
+        </div>
+        <a class="btn-ghost shrink-0" href="/learn/">All guides <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="text-(--w4-ink-muted) mt-4">
+        You don't need a license or any experience to start. These short guides cover the basics.
+      </p>
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4 mt-6">
+        {guides.map((g) => (
+          <a class="quicklink-card" href={`/learn/${g.id}/`}>
+            <p class="text-base font-semibold">
+              {g.data.title}
+              <span aria-hidden="true" class="ml-1 text-white/40">→</span>
+            </p>
+            {g.data.description && <p class="text-sm">{g.data.description}</p>}
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
