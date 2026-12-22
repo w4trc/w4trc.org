@@ -5,8 +5,11 @@ import repeaters from "@/data/repeaters.json";
 // Repeaters page stay in sync. status.onAir tracks the primary 2m machine (and
 // the Sunday net); each clubOnAir entry has its own onAir flag for its badge.
 // status.message is shown whenever it is set, so clear it once all are back.
+// status.noNetDates lists Sundays with no net, e.g. ["2027-04-04"]; the
+// "Net tonight" notice stays hidden on those days and while onAir is false.
 const isOnAir = repeaters.status?.onAir !== false;
 const statusMessage = repeaters.status?.message ?? "";
+const noNetDates = (repeaters.status?.noNetDates ?? []).join(" ");
 
 const items = [
   // wide: gets its own row on phones (too long to share one)
@@ -19,6 +22,24 @@ const items = [
 
 <div class="relative z-10 -mt-20 container max-w-[1400px] px-6 mx-auto">
   <div class="w4-card p-5! lg:px-7! backdrop-blur-xl bg-[#0d1321]/80!">
+    {isOnAir && (
+      <div
+        id="net-notice"
+        data-no-net={noNetDates}
+        hidden
+        class="flex max-sm:flex-col sm:items-center justify-between gap-x-8 gap-y-3 border-b border-white/10 pb-5 mb-5"
+      >
+        <div>
+          <p data-net-title class="font-secondary text-xl font-semibold leading-tight text-(--w4-accent)">
+            Net tonight at 8:30 PM
+          </p>
+          <p class="text-sm text-white/80 mt-1">
+            All licensed hams are welcome. Check in on 146.970 or through EchoLink.
+          </p>
+        </div>
+        <a href="/activities/nets/" class="btn btn-primary shrink-0 max-sm:self-start">How to check in</a>
+      </div>
+    )}
     <div class="flex max-lg:flex-col lg:items-center max-lg:gap-5 lg:gap-10">
       <div class="flex items-center gap-3 lg:min-w-[230px] lg:border-r lg:border-white/10 lg:pr-8">
         <span class:list={["live-dot", !isOnAir && "is-off"]} aria-hidden="true"></span>
@@ -53,3 +74,37 @@ const items = [
     </div>
   </div>
 </div>
+
+{/* Inline so the notice is in place before the first paint and nothing jumps.
+    data-astro-rerun: run again when a visitor comes back to the homepage. */}
+<script is:inline data-astro-rerun>
+  (() => {
+    const notice = document.getElementById("net-notice");
+    if (!notice) return;
+    const START = 20 * 60 + 30; // 8:30 PM Eastern, in minutes
+    const END = 21 * 60; // stop showing the notice at 9:00 PM
+    const eastern = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    });
+
+    const update = () => {
+      const now = Object.fromEntries(eastern.formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const minutes = Number(now.hour) * 60 + Number(now.minute);
+      const noNet = notice.dataset.noNet.split(" ").includes(`${now.year}-${now.month}-${now.day}`);
+      notice.hidden = now.weekday !== "Sun" || minutes >= END || noNet;
+      notice.querySelector("[data-net-title]").textContent =
+        minutes < START ? "Net tonight at 8:30 PM" : "Tonight's net started at 8:30 PM";
+    };
+
+    update();
+    // Keep a page that is left open correct; stop once the visitor leaves it
+    const timer = setInterval(() => (notice.isConnected ? update() : clearInterval(timer)), 30_000);
+  })();
+</script>

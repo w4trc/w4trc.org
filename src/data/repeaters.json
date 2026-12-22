@@ -1,7 +1,8 @@
 {
   "status": {
     "onAir": true,
-    "message": ""
+    "message": "",
+    "noNetDates": []
   },
   "clubOnAir": [
     {
