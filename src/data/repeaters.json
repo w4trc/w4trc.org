@@ -8,6 +8,7 @@
     {
       "onAir": true,
       "name": "Bays Mountain VHF (Primary)",
+      "chirpName": "KARC2M",
       "callsign": "W4TRC",
       "frequency": "146.970 MHz (-0.6 MHz offset) PL 123.0 Hz PL Tone",
       "mode": "Analog or Yaesu System Fusion (C4FM) Input / Analog Only Output",
@@ -22,6 +23,7 @@
     {
       "onAir": true,
       "name": "UHF #1",
+      "chirpName": "KARC70",
       "callsign": "W4TRC",
       "frequency": "443.325 MHz (+5.0 MHz offset) PL 123.0 Hz PL Tone",
       "mode": "Automatic Mode Select (AMS) for Yaesu System Fusion (C4FM) and Analog FM",
