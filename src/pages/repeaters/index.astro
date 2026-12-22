@@ -192,7 +192,7 @@ const historyImage = "/images/history/RPT06-scaled.jpg";
             </p>
             <h2 class="text-2xl font-bold text-white mb-3">How the W4TRC machines came to be</h2>
             <p class="text-white/75">
-              From the first club machine on Bays Mountain to today wide area coverage, read the story, upgrades, and people who built the system we rely on.
+              From the first club machine on Bays Mountain to today's wide-area coverage, read the story, upgrades, and people who built the system we rely on.
             </p>
             <a
               class="inline-flex items-center gap-2 text-(--w4-accent) font-semibold mt-5 hover:underline underline-offset-4 underline"
@@ -220,7 +220,18 @@ const historyImage = "/images/history/RPT06-scaled.jpg";
       <div>
         <h2 class="section-title">Area Repeaters</h2>
         {areaRepeaters.length > 0 ? (
-          <div class="w4-card overflow-x-auto p-0">
+          <>
+          <ul class="w4-card p-0 text-sm text-white/80 divide-y divide-white/5 lg:hidden">
+            {areaRepeaters.map((row) => (
+              <li class="px-5 py-4">
+                <div class="font-semibold text-white">{row.location}</div>
+                <div>{row.frequency}</div>
+                <div class="text-white/60">{row.callsign} · {row.mode}</div>
+                {row.notes && <div class="mt-1 text-white/60">{row.notes}</div>}
+              </li>
+            ))}
+          </ul>
+          <div class="w4-card hidden lg:block overflow-x-auto p-0">
             <table class="min-w-full text-left">
               <thead class="text-sm text-white/60">
                 <tr>
@@ -244,6 +255,7 @@ const historyImage = "/images/history/RPT06-scaled.jpg";
               </tbody>
             </table>
           </div>
+          </>
         ) : (
           <div class="w4-card p-5 text-sm text-white/70">
             Add nearby machines to areaRepeaters in src/data/repeaters.json.
@@ -255,7 +267,18 @@ const historyImage = "/images/history/RPT06-scaled.jpg";
       <div>
         <h2 class="section-title">Area Nets</h2>
         {areaNets.length > 0 ? (
-          <div class="w4-card overflow-x-auto p-0">
+          <>
+          <ul class="w4-card p-0 text-sm text-white/80 divide-y divide-white/5 lg:hidden">
+            {areaNets.map((row) => (
+              <li class="px-5 py-4">
+                <div class="font-semibold text-white">{row.name}</div>
+                <div>{row.day} · {row.time_local}</div>
+                <div class="text-white/60">{row.frequency} · {row.mode}</div>
+                {row.notes && <div class="mt-1 text-white/60">{row.notes}</div>}
+              </li>
+            ))}
+          </ul>
+          <div class="w4-card hidden lg:block overflow-x-auto p-0">
             <table class="min-w-full text-left">
               <thead class="text-sm text-white/60">
                 <tr>
@@ -281,6 +304,7 @@ const historyImage = "/images/history/RPT06-scaled.jpg";
               </tbody>
             </table>
           </div>
+          </>
         ) : (
           <div class="w4-card p-5 text-sm text-white/70">
             Add local/regional nets to areaNets in src/data/repeaters.json.

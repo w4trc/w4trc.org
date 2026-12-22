@@ -48,7 +48,7 @@ The Repeaters page and the Repeater Dashboard share `IMG_2781.jpg`:
 
 | Page | URL | Set in | Ideas |
 |---|---|---|---|
-| Repeater Dashboard | /repeaters/dashboard/ | `src/pages/repeaters/dashboard.astro` | The equipment rack at the tower site |
+| Repeater Dashboard (hidden for now) | /repeaters/dashboard/ | `src/pages/repeaters/_dashboard.astro` | The equipment rack at the tower site |
 
 ## Worth checking
 

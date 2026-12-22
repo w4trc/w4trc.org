@@ -7,7 +7,9 @@ import { getCollection, render } from "astro:content";
 import type { ImageMetadata } from "astro";
 
 export async function getStaticPaths() {
-  const all = await getCollection("posts", ({ data }) => !data.draft);
+  // Posts with an externalUrl link straight to the outside article, so they get
+  // no page here. If one was already published, add a redirect in public/_redirects.
+  const all = await getCollection("posts", ({ data }) => !data.draft && !data.externalUrl);
   return all.map((p) => ({
     params: { slug: p.id.replace(/\/index$/, "") },
     props: { post: p },

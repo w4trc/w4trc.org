@@ -59,6 +59,10 @@ const upcoming = combined.filter((e) => {
   const d = parseFloatingIso(e.date);
   return d ? d.getTime() >= now.getTime() : false;
 });
+// Show the next few as cards; the rest go in a compact "later" list.
+const UPCOMING_CARDS = 6;
+const next = upcoming.slice(0, UPCOMING_CARDS);
+const later = upcoming.slice(UPCOMING_CARDS);
 const past = combined
   .filter((e) => {
     const d = parseFloatingIso(e.date);
@@ -88,7 +92,7 @@ const fmtTime = (value: string | Date) => formatFloatingTime(value);
 
       {upcoming.length > 0 ? (
         <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 text-left">
-          {upcoming.map((item) => (
+          {next.map((item) => (
             <li class="w4-card w4-card-link overflow-hidden p-0!">
               {item.type === "Event" ? (
                 <a href={item.link} class="block p-6 h-full">
@@ -156,6 +160,26 @@ const fmtTime = (value: string | Date) => formatFloatingTime(value);
         </ul>
       ) : (
         <p class="text-gray-400 text-center">No upcoming events listed yet.</p>
+      )}
+
+      {later.length > 0 && (
+        <details class="w4-card mt-8 p-6 text-left">
+          <summary class="cursor-pointer font-semibold text-white">
+            Show {later.length} later events
+          </summary>
+          <ul class="mt-4 divide-y divide-white/10">
+            {later.map((item) => (
+              <li class="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-6">
+                <a href={item.link} class="font-semibold text-white hover:text-(--w4-accent) transition-colors">
+                  {item.title}
+                </a>
+                <span class="text-sm text-gray-400">
+                  {fmtDate(item.date)}  ·  {fmtTime(item.date)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       {past.length > 0 && (
