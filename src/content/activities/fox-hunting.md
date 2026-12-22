@@ -54,7 +54,6 @@ It’s a friendly competition that builds skills useful for **search and rescue,
   - The foxes activate at **3:00 PM** and transmit intermittently throughout the hunt  
 - 📍 **Starting Point:**  
   - Hunters may begin **anywhere** they like.  
-  - Many meet informally near **Big Lots (Fort Henry Drive, Kingsport)** before the start.  
 
 The four transmitters are hidden together at the same location, each running at a different frequency and power level. They sound like short electronic beeps or tones, cycling on and off every 30–45 seconds.
 

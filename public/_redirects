@@ -6,6 +6,14 @@
 /repeaters/coverage https://coverage.w4trc.org 301
 /repeaters/coverage/ https://coverage.w4trc.org 301
 
+# Tower dashboard, hidden until its data feed is fixed (src/pages/repeaters/_dashboard.astro)
+/repeaters/dashboard /repeaters/ 302
+/repeaters/dashboard/ /repeaters/ 302
+
+# Posts that link straight to an outside article
+/posts/george-devault-scholarship https://www.wgnsradio.com/article/100366/a-surprise-george-devault-scholarship-steals-the-show 301
+/posts/george-devault-scholarship/ https://www.wgnsradio.com/article/100366/a-surprise-george-devault-scholarship-steals-the-show 301
+
 # Net script, replaced December 2026
 /files/KARC-Net-Script-20190410.pdf /files/KARC-Net-Script.pdf 301
 
