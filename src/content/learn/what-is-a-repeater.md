@@ -2,6 +2,7 @@
 title: What Is a Repeater?
 description: How a radio on a tower helps hams talk across town — and why repeaters are the backbone of local amateur radio.
 image: https://images.unsplash.com/photo-1730479130956-91aebc242fdf?w=1600&h=600&fit=crop
+weight: 3
 ---
 
 ## More than a tower with an antenna
@@ -43,7 +44,7 @@ All of this happens in real time, with no delay you'd notice.
 The Kingsport Amateur Radio Club operates repeaters on Bays Mountain.
 They're open to all licensed amateurs.
 
-Want to listen? You can with a inexpensive scanner or an SDR receiver —
+Want to listen? You can with an inexpensive scanner or an SDR receiver —
 no license needed to listen. To talk, you'll need an amateur radio
 license.
 
