@@ -18,8 +18,8 @@ Today, KARC continues its mission with monthly meetings, on-air nets, fox hunts,
 
 ## Tech Stack
 
-- **Framework:** [Astro](https://astro.build/) v5+
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4+
+- **Framework:** [Astro](https://astro.build/) v7
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4
 - **Language:** TypeScript
 - **Content:** Markdown / MDX
 
@@ -50,20 +50,29 @@ npm run dev
 npm run build
 ```
 
+Merging to `main` builds and deploys the site on Cloudflare. Other branches get a preview.
+
 ---
 
 ## Project Structure
 
 ```
 src/
-  content/       # Markdown/MDX content (blog, events, meetings, officers, etc.)
+  content/       # Markdown/MDX content (posts, events, meetings, officers, etc.)
+  data/          # Repeaters, minutes, newsletters and other lists (JSON)
+  components/    # Reusable Astro and React components
   layouts/       # Astro layout components
   pages/         # Astro page routes
   config/        # Site configuration (config.json)
   lib/           # Utility functions
+  styles/        # Global CSS
+public/          # Images, PDFs and other files served as they are
+scripts/         # Page checks and generators for the printable cards
+worker/          # Small Cloudflare Worker behind the contact form
+qrz.html         # Source for the club's QRZ.com page
 ```
 
-Most site content lives in `src/content/`. Adding or editing a blog post, event, meeting recap, or officer profile is as simple as creating or editing a Markdown file in the appropriate subdirectory.
+Most site content lives in `src/content/`. Adding or editing a post, event, meeting, or officer profile is as simple as creating or editing a Markdown file in the appropriate subdirectory.
 
 ---
 
