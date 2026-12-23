@@ -6,6 +6,7 @@ const title = "Join KARC";
 const description = "Become a member to support the repeaters, events, and training that keeps KARC active.";
 const meta_title = "KARC - Join";
 const image = "/images/hero-mountains.jpg";
+const duesVideoId = "NEl5lwDX0HE";
 ---
 
 <Base
@@ -38,12 +39,22 @@ const image = "/images/hero-mountains.jpg";
           Join &amp; Pay Dues Online &rarr;
         </a>
         <p class="text-xs text-white/60">members.w4trc.org</p>
-        <p class="text-sm text-white/75">
-          Need help?
-          <a class="underline" href="https://youtu.be/Nt9OISBlQr4" target="_blank" rel="noopener noreferrer">
-            Watch how to pay your dues online
-          </a>
-        </p>
+        <div class="max-w-2xl mx-auto pt-4 space-y-3">
+          <h3 class="text-lg font-bold text-white leading-snug">Watch how to pay your dues online</h3>
+          <div class="relative w-full overflow-hidden rounded-lg" style="padding-bottom: 56.25%;">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src={`https://www.youtube-nocookie.com/embed/${duesVideoId}`}
+              title="How to pay your KARC dues online"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+            />
+          </div>
+          <p class="text-sm text-white/75">
+            Need help? Email <a class="underline" href="mailto:contact@w4trc.org">contact@w4trc.org</a>.
+          </p>
+        </div>
       </article>
 
       <div class="grid gap-6 md:grid-cols-2">
