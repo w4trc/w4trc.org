@@ -1,0 +1,198 @@
+---
+import PageHero from "@/components/PageHero.astro";
+import Base from "@/layouts/Base.astro";
+import repeaters from "@/data/repeaters.json";
+
+// The repeater list is written as one line per machine, for example
+// "146.970 MHz (-0.6 MHz offset) PL 123.0 Hz PL Tone". Split it into the
+// three settings a radio asks for. C4FM-only machines are left out because
+// an analog radio can't use them.
+const machines = repeaters.clubOnAir
+  .filter((r) => /analog/i.test(r.mode))
+  .map((r) => ({
+    name: r.name,
+    frequency: r.frequency.match(/^[\d.]+/)?.[0] ?? r.frequency,
+    offset: r.frequency.match(/([+-][\d.]+) MHz offset/)?.[1],
+    tone: r.frequency.match(/PL ([\d.]+)/)?.[1],
+  }));
+
+const steps = [
+  { id: "callsign", title: "Get your callsign" },
+  { id: "radio", title: "Program a radio" },
+  { id: "first-contact", title: "Make your first contact" },
+  { id: "net", title: "Check in to the Sunday net" },
+  { id: "elmer", title: "Find an Elmer" },
+  { id: "join", title: "Come to a meeting and join" },
+];
+const title = "I Just Got Licensed. Now What?";
+const description =
+  "New ham in the Tri-Cities? How to program your radio for the W4TRC repeaters, make your first contact, check in to the Sunday net, and find help.";
+---
+
+<Base title={title} meta_title="KARC - I Just Got Licensed" description={description}>
+  <PageHero
+    back={{ href: "/learn/", label: "All guides" }}
+    eyebrow="New hams"
+    title={title}
+    subtitle="Congratulations! These six steps take you from passing the exam to talking with other hams in the Tri-Cities."
+    image="/images/ic-705.jpg"
+  />
+
+  <section class="section-md">
+    <div class="max-w-[900px] mx-auto px-6 space-y-8">
+      <nav aria-label="Steps on this page">
+        <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {steps.map((s, i) => (
+            <li>
+              <a
+                class="flex h-full items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-white hover:border-white/30"
+                href={`#${s.id}`}
+              >
+                <span class="text-(--w4-accent)" aria-hidden="true">{i + 1}</span>
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <article id="callsign" class="w4-card scroll-mt-28 p-6 md:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white"><span class="text-(--w4-accent)">1.</span> Get your callsign</h2>
+        <p>
+          After you pass, the FCC emails you a link to pay its application fee. You have
+          <strong class="text-white">10 calendar days</strong> to pay, so watch your inbox and spam folder. The
+          <a class="underline" href="https://www.arrl.org/fcc-application-fee" target="_blank" rel="noopener noreferrer">ARRL explains the fee and how to pay it</a>.
+        </p>
+        <p>
+          You can transmit as soon as your callsign shows up in the
+          <a class="underline" href="https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp" target="_blank" rel="noopener noreferrer">FCC license search</a>.
+          You don't need to wait for the license itself. The FCC doesn't mail paper copies, so download yours from the link it emails you.
+        </p>
+      </article>
+
+      <article id="radio" class="w4-card scroll-mt-28 p-6 md:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white"><span class="text-(--w4-accent)">2.</span> Program a radio</h2>
+        <p>
+          An inexpensive handheld that covers 2 meters and 70 centimeters is enough to start. Program these club repeaters first:
+        </p>
+        <div class="overflow-x-auto rounded-xl border border-white/10">
+          <table class="w-full text-left text-sm text-white/80">
+            <thead class="text-white/60">
+              <tr>
+                <th class="px-3 py-3 sm:px-4">Repeater</th>
+                <th class="px-3 py-3 sm:px-4">Frequency</th>
+                <th class="px-3 py-3 sm:px-4">Offset</th>
+                <th class="px-3 py-3 sm:px-4">Tone</th>
+              </tr>
+            </thead>
+            <tbody>
+              {machines.map((m) => (
+                <tr class="border-t border-white/10">
+                  <td class="px-3 py-3 sm:px-4 font-semibold text-white">{m.name}</td>
+                  <td class="px-3 py-3 sm:px-4">{m.frequency}</td>
+                  <td class="px-3 py-3 sm:px-4">{m.offset ?? "None"}</td>
+                  <td class="px-3 py-3 sm:px-4">{m.tone ?? "None"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm">Frequencies and offsets are in MHz. Tones are in Hz.</p>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="space-y-2">
+            <h3 class="text-lg font-semibold text-white">On the radio</h3>
+            <ol class="list-decimal pl-5 text-white/80 space-y-1">
+              <li>Enter the frequency.</li>
+              <li>Set the offset amount and its direction, plus or minus.</li>
+              <li>Set the transmit tone. Menus call it PL, CTCSS or T-CTCS. Leave the receive tone off.</li>
+              <li>Save it to a memory channel.</li>
+            </ol>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-lg font-semibold text-white">With a computer</h3>
+            <p>
+              <a class="underline" href="https://chirpmyradio.com/" target="_blank" rel="noopener noreferrer">CHIRP</a>
+              is free software that programs many common radios. You'll need a programming cable that fits yours.
+            </p>
+            <p>
+              <a class="underline" href="/repeaters/#chirp">Get our repeaters as a CHIRP file</a>, so you don't have to type them in.
+            </p>
+          </div>
+        </div>
+        <p>
+          Not sure you can reach us from home? Check the <a class="underline" href="https://coverage.w4trc.org">coverage map</a>, or read
+          <a class="underline" href="/learn/what-is-a-repeater/">what a repeater does</a>.
+        </p>
+      </article>
+
+      <article id="first-contact" class="w4-card scroll-mt-28 p-6 md:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white"><span class="text-(--w4-accent)">3.</span> Make your first contact</h2>
+        <p>Listen for a minute to be sure nobody is talking. Then hold the transmit button, wait a second, and say:</p>
+        <blockquote class="rounded-r-xl border-l-4 border-(--w4-accent) bg-white/5 px-5 py-4 text-lg text-white">
+          "This is [your callsign]. I'm a new ham, looking for a radio check."
+        </blockquote>
+        <p>
+          If nobody answers, try again later. People aren't always near their radios, and evenings are often busier.
+          During a conversation, give your callsign at least every 10 minutes and again when you finish.
+        </p>
+      </article>
+
+      <article id="net" class="w4-card scroll-mt-28 p-6 md:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white"><span class="text-(--w4-accent)">4.</span> Check in to the Sunday net</h2>
+        <p>
+          The club net meets every <strong class="text-white">Sunday at 8:30 PM</strong> on the
+          <strong class="text-white">146.970</strong> repeater. One person, called net control, runs it and calls on everyone in turn.
+          When net control asks for check-ins, say:
+        </p>
+        <blockquote class="rounded-r-xl border-l-4 border-(--w4-accent) bg-white/5 px-5 py-4 text-lg text-white">
+          "[Your callsign], [your name], in [your town]. In and out."
+        </blockquote>
+        <p>
+          Say your callsign in <a class="underline" href="https://en.wikipedia.org/wiki/NATO_phonetic_alphabet" target="_blank" rel="noopener noreferrer">phonetics</a>
+          so it's easy to copy. "In and out" means you have nothing else to add. If you'd like to talk, say "comment" instead, and
+          net control will come back to you.
+        </p>
+        <p>
+          Out of range? You can <a class="underline" href="/repeaters/echolink/">check in with EchoLink</a> from your phone.
+          The <a class="underline" href="/activities/nets/">nets page</a> has more about how the net runs.
+        </p>
+      </article>
+
+      <article id="elmer" class="w4-card scroll-mt-28 p-6 md:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white"><span class="text-(--w4-accent)">5.</span> Find an Elmer</h2>
+        <p>
+          An Elmer is an experienced ham who helps newer ones. Ours can help you choose a radio, program it, put up an antenna or
+          try something new. Tell us what you're working on and we'll put you in touch with someone.
+        </p>
+        <a class="btn btn-outline-primary" href="/elmer/">Find an Elmer</a>
+      </article>
+
+      <article id="join" class="w4-card scroll-mt-28 p-6 md:p-8 space-y-4">
+        <h2 class="text-2xl font-bold text-white"><span class="text-(--w4-accent)">6.</span> Come to a meeting and join</h2>
+        <p>
+          We meet on the second Thursday of each month at 7:00 PM in Kingsport. Visitors are welcome, so come and meet the people
+          you've been hearing on the air.
+        </p>
+        <p>
+          Membership is $20 a year, or $30 for a family. Dues help pay for the repeaters you just programmed.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="/join/">Join the Club</a>
+          <a class="btn btn-outline-primary" href="/meetings/">Meeting Dates and Location</a>
+        </div>
+      </article>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <a class="quicklink-card" href="/presentations/2026-04-09-im-licensed-now-what/">
+          <p class="text-base font-semibold">Watch: I'm Licensed, Now What? <span aria-hidden="true" class="ml-1 text-white/40">→</span></p>
+          <p class="text-sm">John Williams (KJ4ZFK) shares advice for new hams at a club meeting.</p>
+        </a>
+        <a class="quicklink-card" href="/learn/what-can-you-do-with-a-license/">
+          <p class="text-base font-semibold">What Can You Do With a License? <span aria-hidden="true" class="ml-1 text-white/40">→</span></p>
+          <p class="text-sm">Ideas for what to try once you're on the air.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

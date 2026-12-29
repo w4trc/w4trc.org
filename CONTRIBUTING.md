@@ -124,6 +124,18 @@ Name each file after the officer's callsign in lowercase (`n4jhc.md`), not their
 
 Projects, presentations, activities, the Learn pages, and Silent Keys work the same way. Copy an existing file in the same folder and follow its pattern.
 
+### Search
+
+`/search/` covers the minutes, newsletters, posts, member articles and bios, and presentations. The list is rebuilt with the site, including the text inside the PDFs, so anything added in these places is searchable once it's published:
+
+- Minutes: `src/data/minutes.json`
+- Newsletters: `src/data/newsletters.json`
+- Member articles and bios: `src/data/member-articles.json`
+- Slide PDFs on the downloads page: `src/data/presentation-slides.json`
+- Posts and presentations: their folders in `src/content/`
+
+A scanned PDF has no text to search, so export PDFs from the original document when you can.
+
 ### Content guidelines
 
 - Keep content about amateur radio and club activities.
