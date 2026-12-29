@@ -34,9 +34,10 @@ const ANNIVERSARY = FOUNDED + 80;
 const REPEATER_ON_AIR = 1973;
 const ON_146_97 = 1976;
 
-// Presidents: "CALL - Name" -> { call, name, years, start }
+// Presidents: "CALL - Name" -> { call, name, years, start }. A name with no
+// " - " is someone whose callsign we don’t know (Ward Lantis, 1947).
 const leaders = presidents.map((p) => {
-  const [call, ...rest] = p.name.split(" - ");
+  const [call, ...rest] = p.name.includes(" - ") ? p.name.split(" - ") : ["", p.name];
   const start = Number(String(p.years).match(/\d{4}/)?.[0] ?? 0);
   return { call: call.trim(), name: rest.join(" - ").trim(), years: p.years, start };
 });
@@ -94,8 +95,8 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
       },
       {
         when: "1948",
-        title: "The list of presidents begins",
-        body: "Jim Litton, W4LNF, led the club through 1948 and 1949. His is the first name on the club’s list of presidents, which runs unbroken to today.",
+        title: "Jim Litton takes over",
+        body: "Jim Litton, W4LNF, led the club through 1948 and 1949. From here on, the club’s list of presidents runs unbroken to today.",
       },
       {
         when: "1949",
@@ -498,7 +499,7 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
     <div class="max-w-[1100px] mx-auto px-6">
       <h2 class="section-title" id="presidents">The people who led it</h2>
       <p class="text-(--w4-ink-muted) max-w-2xl">
-        Every president from 1948 to today. Some served more than once.
+        Every president we know of, from 1947 to today. Some served more than once.
       </p>
 
       <div class="grid gap-4 mt-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -509,7 +510,7 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
               {d.people.map((p) => (
                 <li class="text-sm leading-snug">
                   <span class="text-white">{p.name}</span>
-                  <span class="block font-mono text-xs text-(--w4-ink-faint)">{p.call} · {p.years}</span>
+                  <span class="block font-mono text-xs text-(--w4-ink-faint)">{p.call ? `${p.call} · ` : ""}{p.years}</span>
                 </li>
               ))}
             </ul>
@@ -517,7 +518,7 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         ))}
       </div>
 
-      <p class="mt-4 text-xs text-(--w4-ink-faint)">President list provided by KI4AAU, David Gulley.</p>
+      <p class="mt-4 text-xs text-(--w4-ink-faint)">President list provided by KI4AAU, David Gulley. Ward Lantis added from the Kingsport Times, April 2 and June 6, 1947.</p>
     </div>
   </section>
 
