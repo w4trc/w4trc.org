@@ -21,7 +21,7 @@ Strike items through (`~~like this~~`) and add "— done" when finished.
    - `/learn/how-to-get-licensed` links now point to `/resources/license-testing/`.
    - The Fox Hunting PDF is back on `/resources/downloads/`, compressed from 48 MB to 6.5 MB (Cloudflare's limit is 25 MB).
    - All 3 projects are marked `draft: true` and the placeholder images were removed. `/projects/` shows a "coming soon" note, is `noindex`, and is left out of the sitemap until a project is published. **To publish one:** fill in its content and real photos, then delete `draft: true`.
-3. ~~**Settle the founding date**~~ — done; the About page now uses the ARRL affiliation date (October 2, 1947), matching the homepage.
+3. ~~**Settle the founding date**~~ — done; the club was formed in March 1947 (Kingsport Times, April 2, 1947) and affiliated with the ARRL on October 2, 1947. The homepage and About page give both.
 4. ~~**Shrink the POTA/SOTA galleries**~~ — done; `Gallery.astro` now builds 600px WebP thumbnails (about 100 KB each instead of 2–3.5 MB) and links each one to a 1600px version. Alt text is now "Parks on the Air activation photo 1" etc. instead of the filename.
    - **Still to do: real captions.** Pass a `captions` map to the gallery in `pota.mdx` / `sota.mdx`, keyed by filename. Each caption becomes the alt text and shows under the photo:
      `<Gallery dir="images/activities/pota" label="Parks on the Air activation" captions={{ "Tim-scaled.jpg": "Who is in the photo, and which park" }} ... />`

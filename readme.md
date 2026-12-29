@@ -8,7 +8,7 @@ Live site: [https://w4trc.org](https://w4trc.org)
 
 ## About the Club
 
-The Kingsport Amateur Radio Club was affiliated with the American Radio Relay League (ARRL) on October 2, 1947. Founded by veteran amateur radio operators with a mission to advance the art of radio and welcome all who wanted to learn and grow.
+The Kingsport Amateur Radio Club was formed in March 1947 and affiliated with the American Radio Relay League (ARRL) on October 2, 1947. It was started by veteran amateur radio operators with a mission to advance the art of radio and welcome all who wanted to learn and grow.
 
 Over the decades, KARC built a close relationship with Eastman Corporation, and club members working there helped establish a sister organization — the Bays Mountain Radio Club (BMRC) — in 1953. The two clubs later merged in the 1970s to become KARC/BMRC.
 
