@@ -5,7 +5,10 @@
 //  - 1946–1962: TEC News pages from the Archives of the City of Kingsport,
 //    shared by K4DR (records are in archive.w4trc.org)
 //  - 1972 Field Day photos and the 1992 CQ cover, also shared by K4DR
-//  - 2015 on: club minutes, Zero Beat issues, posts, and gallery album dates
+//  - 1953 affiliation and Field Day scores (1997, 1998, 2009, 2018): the
+//    ARRL's club page for BMRC and its published Field Day results
+//  - 2015 on: club minutes, Zero Beat issues, posts (including ones from the
+//    old website), and gallery album dates
 // Add new history only when a member can source it.
 import PageHero from "@/components/PageHero.astro";
 import Base from "@/layouts/Base.astro";
@@ -104,7 +107,7 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
       {
         when: "December 1952",
         title: "The Bays Mountain Radio Club",
-        body: "Hams at Tennessee Eastman, with Jim Litton as president, formed a sister club inside the company’s recreation club. It held its first meeting on January 6, 1953. In the 1970s the two clubs merged as KARC/BMRC.",
+        body: "Hams at Tennessee Eastman, with Jim Litton as president, formed a sister club inside the company’s recreation club. It held its first meeting on January 6, 1953, and joined the ARRL as an affiliated club that April. In the 1970s the two clubs merged as KARC/BMRC.",
       },
       {
         when: "1960s",
@@ -178,12 +181,22 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         title: "N4TG on the cover of CQ",
         body: "Ralph Young, N4TG, of Kingsport appeared on the front cover of CQ, the national ham radio magazine. Ralph was a Bays Mountain Radio Club member, very active on HF, and on the ARRL DXCC Honor Roll.",
       },
+      {
+        when: "June 1997",
+        title: "Thirty-one at Field Day",
+        body: "The ARRL’s results list 31 people at the club’s Field Day station, which made 491 contacts. A year later, 30 people made 703.",
+      },
     ],
   },
   {
     name: "New bands, new modes",
     range: "2000s – 2010s",
     items: [
+      {
+        when: "June 2009",
+        title: "1,132 contacts in a weekend",
+        body: "Twenty-five people took part in Field Day and made 1,132 contacts. That’s the most of any year we’ve found so far.",
+      },
       {
         when: "Around 2010",
         title: "W4TRC on 440",
@@ -198,6 +211,11 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         when: "2017 – 2019",
         title: "Out in the community",
         body: "The club took ham radio to the Maker Faire three summers in a row and toured WJHL, the HD Radio studio at ETSU, BrightRidge, and the Pisgah Astronomical Research Institute.",
+      },
+      {
+        when: "June 2018",
+        title: "A top Field Day score",
+        body: "The club scored 3,764 points at Warriors’ Path State Park with 960 contacts, its highest Field Day score of the years we’ve found.",
       },
       {
         when: "October 2019",
@@ -260,6 +278,16 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         when: "June 2022",
         title: "“Best ever!”",
         body: "That’s how the minutes describe Field Day 2022: about 580 contacts, and five people who stayed the night.",
+      },
+      {
+        when: "2022 – 2023",
+        title: "Breakfast, then a summit",
+        body: "Groups met for breakfast and headed for the hills. In October 2022, seven operators made 52 contacts from Black Mountain, the highest point in Kentucky, including one with Argentina.",
+      },
+      {
+        when: "June 24–25, 2023",
+        title: "Field Day makes the news",
+        body: "Three stations at Warriors’ Path State Park made 836 contacts, and a WJHL reporter stopped by. Justin Compton, KO4DCD, led the event.",
       },
       {
         when: "September 2023",
