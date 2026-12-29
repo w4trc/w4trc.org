@@ -9,6 +9,8 @@
 //  - Kingsport News, May 7, 1947, and Kingsport Times, June 6, 1947: also
 //    found by W3KPT, newspapers.com/article/kingsport-news-karc-to-set-constitution/212617590
 //    and newspapers.com/article/kingsport-times-learning-morse-code-in-1/212617446
+//  - Ward Lantis’s callsign, W4LEB: Radio Amateur Callbook, Fall 1947, Summer
+//    1950, Fall 1952 and Fall 1953, all in Kingsport (archive.org scans)
 //  - QST, August 1951 (license plates) and Worldradio, June 1985 (rescue)
 //  - 1972 Field Day photos and the 1992 CQ cover, also shared by K4DR
 //  - 1953 affiliation and Field Day scores (1997, 1998, 2009, 2018): the
@@ -35,7 +37,7 @@ const REPEATER_ON_AIR = 1973;
 const ON_146_97 = 1976;
 
 // Presidents: "CALL - Name" -> { call, name, years, start }. A name with no
-// " - " is someone whose callsign we don’t know (Ward Lantis, 1947).
+// " - " is someone whose callsign we don’t know.
 const leaders = presidents.map((p) => {
   const [call, ...rest] = p.name.includes(" - ") ? p.name.split(" - ") : ["", p.name];
   const start = Number(String(p.years).match(/\d{4}/)?.[0] ?? 0);
@@ -71,7 +73,7 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
       {
         when: "March 1947",
         title: "The club is organized",
-        body: "The Kingsport Amateur Radio Club came together around the middle of March. We know from the Kingsport Times of April 2, which says it was organized two weeks earlier and already had 20 members, with Ward Lantis as president.",
+        body: "The Kingsport Amateur Radio Club came together around the middle of March. We know from the Kingsport Times of April 2, which says it was organized two weeks earlier and already had 20 members, with Ward Lantis, W4LEB, as president.",
       },
       {
         when: "April 2, 1947",
@@ -533,7 +535,7 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         ))}
       </div>
 
-      <p class="mt-4 text-xs text-(--w4-ink-faint)">President list provided by KI4AAU, David Gulley. Ward Lantis added from the Kingsport Times, April 2 and June 6, 1947.</p>
+      <p class="mt-4 text-xs text-(--w4-ink-faint)">President list provided by KI4AAU, David Gulley. Ward Lantis added from the Kingsport Times, April 2 and June 6, 1947, with the callsign from the Fall 1947 Radio Amateur Callbook.</p>
     </div>
   </section>
 
