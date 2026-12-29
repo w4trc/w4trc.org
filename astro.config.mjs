@@ -15,6 +15,7 @@ const noindexPaths = fs
   .filter((f) => /\.mdx?$/.test(f))
   .filter((f) => matter(fs.readFileSync(path.join(eventsDir, f), "utf8")).data.noindex === true)
   .map((f) => `/events/${f.replace(/\.mdx?$/, "")}/`);
+noindexPaths.push("/search/");
 
 // The projects index is noindex while every project is a draft, so leave it out too.
 const projectsDir = "./src/content/projects";

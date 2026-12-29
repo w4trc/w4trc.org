@@ -1,3 +1,6 @@
 /calendar.ics
   Content-Type: text/calendar; charset=utf-8
   Cache-Control: public, max-age=3600
+/files/KARC-CHIRP.csv
+  Content-Type: text/csv; charset=utf-8
+  Content-Disposition: attachment; filename="KARC-CHIRP.csv"

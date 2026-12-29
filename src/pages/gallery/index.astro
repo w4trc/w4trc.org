@@ -4,8 +4,11 @@ import Base from "@/layouts/Base.astro";
 import { photoUrl } from "@/lib/gallery";
 import { getCollection } from "astro:content";
 
-const albums = (await getCollection("albums")).sort((a, b) =>
-  b.data.date.localeCompare(a.data.date),
+// Pinned albums first, then newest first.
+const albums = (await getCollection("albums")).sort(
+  (a, b) =>
+    Number(!!b.data.pinned) - Number(!!a.data.pinned) ||
+    b.data.date.localeCompare(a.data.date),
 );
 
 const coverOf = (album: (typeof albums)[number]) =>

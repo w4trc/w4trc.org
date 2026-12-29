@@ -12,7 +12,7 @@
     "logo_text": "Kingsport Amateur Radio Club"
   },
   "settings": {
-    "search": false,
+    "search": true,
     "sticky_header": true,
     "theme_switcher": false,
     "default_theme": "dark"

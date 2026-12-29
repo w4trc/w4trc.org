@@ -24,6 +24,10 @@
       ]
     },
     {
+      "name": "Learn",
+      "url": "/learn/"
+    },
+    {
       "name": "Activities",
       "url": "",
       "hasChildren": true,

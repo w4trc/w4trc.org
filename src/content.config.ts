@@ -140,6 +140,8 @@ const albums = defineCollection({
     title: z.string(),
     date: z.string(),
     description: z.string().optional(),
+    /** Listed before unpinned albums on /gallery/ */
+    pinned: z.boolean().optional(),
     /** `file` of the cover photo */
     cover: z.string(),
     photos: z

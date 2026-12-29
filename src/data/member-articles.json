@@ -1,0 +1,21 @@
+{
+  "articles": [
+    { "title": "\"“AM ON FM” ---- THEN & NOW\" by George DeVault (W3KPT)", "link": "/files/member-articles/AM-ON-FM-THEN-NOW-Final.pdf" },
+    { "title": "\"Hiking Through\" by Larry Dale (KD4FTN)", "link": "/files/member-articles/Hiking-Through.pdf" },
+    { "title": "QRP in the Park by John Williams (KJ4ZFK)", "link": "/files/member-articles/QRP-In-The-Park.pdf" },
+    { "title": "Quest for GOAT by John Williams (KJ4ZFK)", "link": "/files/member-articles/Quest-for-Goat.pdf" },
+    { "title": "How Illness Brought Me to Ham Radio by Mike Jackson (W4MKJI)", "link": "/files/member-articles/Mike-Jackson-Article.pdf" }
+  ],
+  "bios": [
+    { "title": "Robert \"Bob\" David Watts", "link": "/files/bios/Bob-Biography.pdf" },
+    { "title": "David Stevens (WB4DES)", "link": "/files/bios/David-Stevens-Bio.pdf" },
+    { "title": "George DeVault (W3KPT)", "link": "/files/bios/George-DeVault.pdf" },
+    { "title": "David A. Rotenberry (K4DR)", "link": "/files/bios/K4DR-bio.pdf" },
+    { "title": "Ken Klotz (W4IJK)", "link": "/files/bios/Ken-Klotz.pdf" },
+    { "title": "Mark-DeBord (KA4ICK)", "link": "/files/bios/Mark-DeBord-BIO.pdf" },
+    { "title": "Mike (W4MKJI) and Betty (KI4PWN) Jackson", "link": "/files/bios/Mike-Betty-Bio.pdf" },
+    { "title": "Neil Weber (KM4NWH)", "link": "/files/bios/Neil-Weber-Bio.pdf" },
+    { "title": "Rick Johnson (WB4RLJ)", "link": "/files/bios/Rick-Johnson-Bio.pdf" },
+    { "title": "Erik McCord (WX4ET)", "link": "/files/bios/Erik-McCord-Bio.pdf" }
+  ]
+}
