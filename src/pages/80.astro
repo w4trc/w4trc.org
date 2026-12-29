@@ -1,8 +1,12 @@
 ---
-// 80th anniversary page (1947–2027). Every fact here comes from material
-// already on the site: the About page, the Repeater History article by
-// W3KPT and K4DR, and the former-presidents list. Add new history only
-// when a member can source it (minutes, Zero-Beat issues, photos).
+// 80th anniversary page (1947–2027). Every fact here has a source:
+//  - the About page, the former-presidents list, and the Repeater History
+//    article by W3KPT and K4DR
+//  - 1946–1962: TEC News pages from the Archives of the City of Kingsport,
+//    shared by K4DR (records are in archive.w4trc.org)
+//  - 1972 Field Day photos and the 1992 CQ cover, also shared by K4DR
+//  - 2015 on: club minutes, Zero Beat issues, posts, and gallery album dates
+// Add new history only when a member can source it.
 import PageHero from "@/components/PageHero.astro";
 import Base from "@/layouts/Base.astro";
 import presidents from "@/data/former-presidents.json";
@@ -47,6 +51,16 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
     range: "1940s",
     items: [
       {
+        when: "April 1, 1946",
+        title: "Back on the air after the war",
+        body: "The wartime ban on amateur radio ended, and Kingsport’s hams went back to their stations. Several had spent the war years teaching code classes.",
+      },
+      {
+        when: "May 7, 1947",
+        title: "An open invitation",
+        body: "The earliest mention of the club we’ve found is a notice in TEC News, the Tennessee Eastman employee paper. It invited licensed hams and anyone curious to a meeting of the Kingsport Amateur Radio Club at the Civic Auditorium.",
+      },
+      {
         when: "October 2, 1947",
         title: "Affiliated with the ARRL",
         body: "Veteran amateur radio operators wanted a club where everyone was welcome to gather, enjoy fellowship, and advance the art of radio. The Kingsport Amateur Radio Club was affiliated with the American Radio Relay League that fall.",
@@ -56,6 +70,11 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         title: "First president on record",
         body: "Jim Litton, W4LNF, led the club through 1948 and 1949, the first name on a list of presidents that now runs unbroken to today.",
       },
+      {
+        when: "1949",
+        title: "Ready for emergencies",
+        body: "The club organized an emergency communications unit in May for times when normal communications fail. It also entered its first Field Day that year.",
+      },
     ],
   },
   {
@@ -63,19 +82,44 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
     range: "1950s – 1960s",
     items: [
       {
+        when: "Spring 1951",
+        title: "A charter and callsign plates",
+        body: "TEC News reported that the club had received its state charter within the past year and had done much of the work to promote Tennessee’s callsign license plates. Nineteen Eastman hams were getting theirs.",
+      },
+      {
+        when: "November 3–4, 1951",
+        title: "The Smoky Mountain Hamfest",
+        body: "The club hosted a two-day hamfest at the Civic Auditorium. Nearly 200 hams came from 12 states.",
+      },
+      {
         when: "1950s",
         title: "AM on 2 and 6 meters",
         body: "Local VHF activity was mostly low-power AM from Heathkit “lunchbox” transceivers. CW and sideband operators used HF rigs with converters, and horizontal antennas were the norm.",
       },
       {
-        when: "1953",
+        when: "November 1952",
+        title: "The only link out of a snowbound city",
+        body: "A snowstorm cut Kingsport off, and nine ham stations run by Eastman employees stayed on the air from early Friday to late Monday. They helped keep trains moving, ordered food for local markets, and passed emergency traffic.",
+      },
+      {
+        when: "December 1952",
         title: "The Bays Mountain Radio Club",
-        body: "KARC members working at Eastman helped start a sister club, the Bays Mountain Radio Club. In the 1970s the two clubs merged as KARC/BMRC.",
+        body: "Hams at Tennessee Eastman, with Jim Litton as president, formed a sister club inside the company’s recreation club. It held its first meeting on January 6, 1953. In the 1970s the two clubs merged as KARC/BMRC.",
       },
       {
         when: "1960s",
         title: "FM arrives",
         body: "Surplus commercial gear pulled from police cars and delivery trucks was converted to 2 meters. Nearly all FM activity was simplex, mostly on 146.52 and 146.94 MHz.",
+      },
+      {
+        when: "August 27, 1961",
+        title: "The Kingsport Hamfest",
+        body: "KARC and the Bays Mountain Radio Club put on the annual hamfest together at the Eastman Cabin, drawing hams from most of the bordering states.",
+      },
+      {
+        when: "January 1962",
+        title: "Teaching the next Novices",
+        body: "The two clubs ran a joint six-week class for new hams, with code practice sent over the air from W4TRC.",
       },
     ],
   },
@@ -87,6 +131,11 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         when: "February 10, 1972",
         title: "The motion",
         body: "Roy Hill, W4PID, moved and John Sanders, WB4ANX, seconded that the club take on a 2 meter FM repeater. Holston Valley Community Hospital offered its rooftop at no cost.",
+      },
+      {
+        when: "June 1972",
+        title: "Field Day on Bays Mountain",
+        body: "The club set up on Bays Mountain for Field Day. Roy Hill, Dr. Forrest Pilgrim, J.D. Hattaway, and Charlie Benedict, all part of the repeater story, are in the photos.",
       },
       {
         when: "November 1972",
@@ -121,6 +170,17 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
     ],
   },
   {
+    name: "Kingsport on the cover",
+    range: "1990s",
+    items: [
+      {
+        when: "September 1992",
+        title: "N4TG on the cover of CQ",
+        body: "Ralph Young, N4TG, of Kingsport appeared on the front cover of CQ, the national ham radio magazine. Ralph was a Bays Mountain Radio Club member, very active on HF, and on the ARRL DXCC Honor Roll.",
+      },
+    ],
+  },
+  {
     name: "New bands, new modes",
     range: "2000s – 2010s",
     items: [
@@ -128,6 +188,21 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         when: "Around 2010",
         title: "W4TRC on 440",
         body: "A 443.325 MHz repeater joined the 2 meter machine at Bays Knob. Member donations later bought Yaesu Fusion repeaters for both bands. Standard, maker of the 1973 machine, had by then become part of Yaesu.",
+      },
+      {
+        when: "2015 – 2019",
+        title: "Taking radio to the summits",
+        body: "Members carried their stations up Roan High Knob, Whitetop, Black Mountain, Clinch Mountain, and more for Summits on the Air.",
+      },
+      {
+        when: "2017 – 2019",
+        title: "Out in the community",
+        body: "The club took ham radio to the Maker Faire three summers in a row and toured WJHL, the HD Radio studio at ETSU, BrightRidge, and the Pisgah Astronomical Research Institute.",
+      },
+      {
+        when: "October 2019",
+        title: "A station at the Netherland Inn",
+        body: "Members set up a special event station at the historic inn. It has become one of the club’s fall traditions, now on the air as N4I.",
       },
     ],
   },
@@ -150,11 +225,123 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
         title: "One antenna, two bands",
         body: "The 440 repeater was diplexed into the new dual-band antenna, which made its coverage much better.",
       },
+      {
+        when: "May 2022",
+        title: "Backup power from the sun",
+        body: "A solar upgrade at the repeater site was finished, with enough battery for about three cloudy days. The club’s EchoLink equipment was up and running that spring too.",
+      },
+    ],
+  },
+  {
+    name: "Keeping the club going",
+    range: "2020 – 2024",
+    items: [
+      {
+        when: "January 25–26, 2020",
+        title: "A Winter Field Day to remember",
+        body: "Operators at Norm Green’s (N5EES) empty house made 441 contacts, 121 of them in Morse code, over chili, gumbo, and pizza.",
+      },
+      {
+        when: "June 11, 2020",
+        title: "Meeting through the pandemic",
+        body: "The club met at Randall’s Restaurant with Zoom for the first time because of COVID-19.",
+      },
+      {
+        when: "2021",
+        title: "Cadets, cameras, and N4I",
+        body: "Civil Air Patrol cadets and WCYB stopped by Field Day in June. In October, N4I made 162 contacts from the Netherland Inn. That fall, Ken Morris built a radio course for 88 local Junior ROTC cadets.",
+      },
+      {
+        when: "Spring 2022",
+        title: "An official nonprofit",
+        body: "The club became a 501(c)(3) organization.",
+      },
+      {
+        when: "June 2022",
+        title: "“Best ever!”",
+        body: "That’s how the minutes describe Field Day 2022: about 580 contacts, and five people who stayed the night.",
+      },
+      {
+        when: "September 2023",
+        title: "50,000 points",
+        body: "The minutes congratulate Bob Warden, KU4R, on 50,000 Summits on the Air chaser points, with a “WOW!”",
+      },
+      {
+        when: "October 2024",
+        title: "After Hurricane Helene",
+        body: "Jack and Scottie Rutherford helped on the Mt. Mitchell repeater net after the storm. Brody Ketron traveled to the affected areas to help clear roads and deliver supplies.",
+      },
+      {
+        when: "October 18–19, 2024",
+        title: "W4W at the Woolly Worm Festival",
+        body: "The club’s special event station at Warriors’ Path State Park made 267 contacts.",
+      },
+    ],
+  },
+  {
+    name: "The road to 80",
+    range: "2025 – 2026",
+    items: [
+      {
+        when: "January 2025",
+        title: "Elmers for new hams",
+        body: "A new program paired newly licensed hams with experienced members who could answer their questions.",
+      },
+      {
+        when: "April 2025",
+        title: "Zero Beat returns",
+        body: "The club newsletter came back as a monthly, edited by Erik McCord, WX4ET.",
+      },
+      {
+        when: "October 4–5, 2025",
+        title: "K4R at Rocky Mount",
+        body: "The club ran a special event station at the Rocky Mount Fall Festival, led by Mike Gallatin, KR4ABX. It made 195 contacts, and a few brand-new hams had their first turns on the air.",
+      },
+      {
+        when: "October 9, 2025",
+        title: "A new meeting place",
+        body: "Monthly meetings moved to Eastman’s Toy F. Reid Employee Center.",
+      },
+      {
+        when: "November 2025",
+        title: "One club, one name",
+        body: "KARC and BMRC had been working as one club for years. Members agreed to use just the Kingsport Amateur Radio Club name on the air and on the rolls, and to keep up the Bays Mountain club and its callsign.",
+      },
+      {
+        when: "June 2026",
+        title: "America250 on the air",
+        body: "Members made 52 contacts under W1AW/4, part of a nationwide celebration of the country’s 250th birthday.",
+      },
+      {
+        when: "June 27–28, 2026",
+        title: "The wettest Field Day",
+        body: "The rain didn’t stop it. The club made 122 contacts in 42 ARRL sections, all on battery power.",
+      },
+      {
+        when: "July 2026",
+        title: "A microphone comes home",
+        body: "Mark Selby gave the club the Astatic D-104 microphone used by Mark’s grandfather, Joseph Selby, W4GHL. Joseph was one of the Eastman hams who went back on the air in 1946.",
+      },
+      {
+        when: "July 25, 2026",
+        title: "A scholarship for W3KPT",
+        body: "George DeVault, who gave the repeater its home on Bays Knob in the 1970s, was surprised with a George DeVault broadcasting scholarship at the Tennessee Radio Hall of Fame.",
+      },
+      {
+        when: "October 2026",
+        title: "From Kingsport to Spain",
+        body: "Heather Schneider, KR4ABM, reached Spain from the Fire Prevention Week station. The next week, N4I was back at the Netherland Inn.",
+      },
+      {
+        when: "November 2026",
+        title: "Rewired and back on the air",
+        body: "Bad wiring and a dead battery took the repeaters down. Members replaced the wiring, the meter base, and the solar batteries, and the site ran a full week on battery alone.",
+      },
     ],
   },
   {
     name: "Today",
-    range: "2020s",
+    range: "2027",
     items: [
       {
         when: "Now",
@@ -305,7 +492,8 @@ const eras: { name: string; range: string; items: Milestone[] }[] = [
     font-size: clamp(6rem, 22vw, 13rem);
     line-height: 0.85;
     margin: 0 0 1rem;
-    color: transparent;
+    color: var(--w4-accent);
+    -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 2px var(--w4-accent);
     background: linear-gradient(180deg, rgba(245, 165, 36, 0.35), rgba(245, 165, 36, 0));
     -webkit-background-clip: text;
