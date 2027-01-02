@@ -1,248 +1,173 @@
-<!-- KARC / W4TRC - QRZ Bio (full block, inline CSS, site colors) -->
-<div style="
-  --w4-brand:#2b6cb0;      /* brand blue */
-  --w4-accent:#f59e0b;     /* warm amber accent */
-  --w4-ink:#e5e7eb;        /* light text */
-  --w4-ink-muted:rgba(229,231,235,.85);
-  --w4-bg:#0b1220;         /* page background */
-  --w4-surface:#111a2c;    /* primary card surface */
-  --w4-surface-2:#0e1728;  /* secondary surface */
-  --w4-border:rgba(255,255,255,.12);
-  --w4-shadow:0 16px 36px rgba(0,0,0,.35);
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-  color:var(--w4-ink);
-  background:var(--w4-bg);
-  line-height:1.6;
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:var(--w4-shadow);
-">
+<!-- KARC / W4TRC - QRZ.com biography. Paste the whole file into the QRZ editor's Source view.
+Keep styles inline, open links with target="_blank" (QRZ shows this inside a frame), and use no emoji. -->
+<div style="max-width:1100px;margin:0 auto;overflow:hidden;border-radius:16px;background-color:#070b14;color:#e7e9ef;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;">
 
-  <!-- HEADER / HERO -->
-  <div style="
-    position:relative; min-height:260px; display:flex; align-items:flex-end;
-    background-image:
-      linear-gradient(rgba(7,12,22,.35), rgba(7,12,22,.75)),
-      url('https://w4trc.org/images/hero-mountains.jpg');
-    background-size:cover; background-position:center;
-  ">
-    <div style="padding:28px 28px 22px; width:100%;">
-      <div style="display:flex; gap:16px; align-items:center;">
-        <!-- Circle emblem -->
-        <div style="
-          flex:0 0 auto; width:72px; height:72px; border-radius:999px;
-          background:rgba(0,0,0,.35); display:grid; place-items:center;
-          border:1px solid var(--w4-border);
-        ">
-          <span style="font-weight:800; letter-spacing:.5px;">W4TRC</span>
-        </div>
+<!-- HEADER -->
+<div style="padding:44px 26px 48px;background-color:#0a101c;background-image:linear-gradient(90deg,rgba(7,11,20,.82) 0%,rgba(7,11,20,.5) 50%,rgba(7,11,20,.1) 100%),linear-gradient(180deg,rgba(7,11,20,0) 62%,#070b14 100%),radial-gradient(circle at 78% 72%,rgba(245,165,36,0) 48px,rgba(245,165,36,0.6) 49px,rgba(245,165,36,0.6) 50px,rgba(245,165,36,0) 51px),radial-gradient(circle at 78% 72%,rgba(245,165,36,0) 108px,rgba(245,165,36,0.5) 109px,rgba(245,165,36,0.5) 110px,rgba(245,165,36,0) 111px),radial-gradient(circle at 78% 72%,rgba(245,165,36,0) 178px,rgba(245,165,36,0.42) 179px,rgba(245,165,36,0.42) 180px,rgba(245,165,36,0) 181px),radial-gradient(circle at 78% 72%,rgba(245,165,36,0) 260px,rgba(245,165,36,0.34) 261px,rgba(245,165,36,0.34) 262px,rgba(245,165,36,0) 263px),radial-gradient(circle at 78% 72%,rgba(245,165,36,0) 354px,rgba(245,165,36,0.26) 355px,rgba(245,165,36,0.26) 356px,rgba(245,165,36,0) 357px),radial-gradient(circle at 78% 72%,rgba(245,165,36,0) 460px,rgba(245,165,36,0.18) 461px,rgba(245,165,36,0.18) 462px,rgba(245,165,36,0) 463px),url(https://w4trc.org/images/qrz/hero_mountains.jpg);background-size:cover;background-position:center;">
+<img src="https://w4trc.org/images/qrz/karc_logo.png" alt="Kingsport Amateur Radio Club logo" width="84" height="84" style="display:block;width:84px;height:84px;margin:0 0 20px;border-radius:50%;">
+<p style="margin:0 0 8px;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:1px;color:#f5a524;">W4TRC</p>
+<h1 style="margin:0;max-width:560px;font-size:clamp(32px,6vw,52px);line-height:1.06;font-weight:700;letter-spacing:-1.2px;color:#ffffff;">Kingsport Amateur Radio Club</h1>
+<p style="margin:16px 0 24px;max-width:500px;font-size:17px;line-height:1.6;color:#d5d9e2;">Hams on the air across Kingsport, Johnson City, and Bristol, Tennessee since 1947. An ARRL affiliated club.</p>
+<div>
+<a href="https://w4trc.org/" target="_blank" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.2;font-weight:600;text-decoration:none;background-color:#f5a524;border:1px solid #f5a524;color:#1a1204;">Visit w4trc.org</a>
+<a href="https://w4trc.org/join/" target="_blank" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.2;font-weight:600;text-decoration:none;background-color:#111827;border:1px solid #4b5568;color:#ffffff;">Join the club</a>
+<a href="https://w4trc.org/resources/license-testing/" target="_blank" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.2;font-weight:600;text-decoration:none;background-color:#111827;border:1px solid #4b5568;color:#ffffff;">Get licensed</a>
+</div>
+</div>
 
-        <div style="flex:1 1 auto;">
-          <h1 style="margin:0; font-size:clamp(22px,4vw,34px); font-weight:800;">
-            Kingsport Amateur Radio Club
-          </h1>
-          <p style="margin:4px 0 0; font-size:clamp(14px,2vw,16px); color:var(--w4-ink-muted);">
-            Serving the greater Kingsport, Tennessee area since 1947 • Callsign: <strong>W4TRC</strong>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- ON THE AIR -->
+<div style="padding:0 26px;">
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:20px 24px;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;">
+<div>
+<p style="margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.4;letter-spacing:1.4px;text-transform:uppercase;color:#8b94a5;">Club repeater</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.4;color:#ffffff;">146.970 (-) PL 123.0</p>
+</div>
+<div>
+<p style="margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.4;letter-spacing:1.4px;text-transform:uppercase;color:#8b94a5;">Sunday net</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.4;color:#ffffff;">8:30 PM Eastern</p>
+</div>
+<div>
+<p style="margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.4;letter-spacing:1.4px;text-transform:uppercase;color:#8b94a5;">EchoLink</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.4;color:#ffffff;">W4TRC-R (874789)</p>
+</div>
+<div>
+<p style="margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.4;letter-spacing:1.4px;text-transform:uppercase;color:#8b94a5;">Grid</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.4;color:#ffffff;">EM86</p>
+</div>
+</div>
+</div>
+</div>
 
-  <!-- BODY -->
-  <div style="padding:22px;">
+<!-- MEETINGS, NET, LICENSING -->
+<div style="padding:34px 26px 0;">
+<p style="margin:0 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:#f5a524;">Visitors welcome</p><h2 style="margin:0 0 18px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Come see us</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;">
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:22px 24px;">
+<h3 style="margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:700;color:#ffffff;">Monthly meeting</h3>
+<p style="margin:0 0 12px;font-size:16px;line-height:1.6;color:#a3abba;"><strong style="color:#ffffff;">Second Thursday</strong> of the month, usually 7:00 PM, at Eastman's Toy F. Reid Employee Center in Kingsport. A few months differ, so check the schedule first.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/meetings/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">Meeting schedule &rarr;</a></p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:22px 24px;">
+<h3 style="margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:700;color:#ffffff;">Sunday evening net</h3>
+<p style="margin:0 0 12px;font-size:16px;line-height:1.6;color:#a3abba;"><strong style="color:#ffffff;">Every Sunday at 8:30 PM</strong> on the 146.970 repeater. Every licensed ham is welcome to check in, and EchoLink works too.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/activities/nets/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">How to check in &rarr;</a></p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:22px 24px;">
+<h3 style="margin:0 0 8px;font-size:19px;line-height:1.3;font-weight:700;color:#ffffff;">License exams</h3>
+<p style="margin:0 0 12px;font-size:16px;line-height:1.6;color:#a3abba;"><strong style="color:#ffffff;">By appointment</strong> for individuals or small groups. Contact us to set one up. You can join the club before you have a license.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/resources/license-testing/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">Testing details &rarr;</a></p>
+</div>
+</div>
+</div>
 
-    <!-- INTRO -->
-    <div style="max-width:900px; margin:0 auto;">
-      <p style="margin:0 0 14px;">
-        The <strong>Kingsport Amateur Radio Club (KARC)</strong> is a community of radio enthusiasts dedicated to learning, service, and on-air fun.
-        From public-service communications and emergency readiness to contesting, portable ops, and mentoring, we welcome hams of all experience levels--
-        and anyone curious about getting licensed.
-      </p>
-    </div>
+<!-- REPEATERS -->
+<div style="padding:34px 26px 0;">
+<p style="margin:0 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:#f5a524;">Bays Mountain</p><h2 style="margin:0 0 18px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Club repeaters</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;">
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:22px 24px;">
+<p style="margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:28px;line-height:1.2;font-weight:700;color:#ffffff;">146.970</p>
+<p style="margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;color:#f5a524;">-0.6 MHz, PL 123.0</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#a3abba;">Primary repeater and home of the Sunday net. FM or Fusion in, FM out. Battery and solar backup.</p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:22px 24px;">
+<p style="margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:28px;line-height:1.2;font-weight:700;color:#ffffff;">443.325</p>
+<p style="margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;color:#f5a524;">+5 MHz, PL 123.0</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#a3abba;">FM and Yaesu System Fusion. Battery and solar backup.</p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:22px 24px;">
+<p style="margin:0 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:28px;line-height:1.2;font-weight:700;color:#ffffff;">443.175</p>
+<p style="margin:0 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;color:#f5a524;">+5 MHz, no tone</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#a3abba;">Yaesu System Fusion (C4FM) digital only. Analog FM is not repeated.</p>
+</div>
+</div>
+<p style="margin:16px 0 0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/repeaters/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">Coverage, CHIRP file and area repeaters &rarr;</a></p>
+</div>
 
-    <!-- QUICK FACTS -->
-    <div style="
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-      gap:14px; max-width:1100px; margin:18px auto 6px;
-    ">
-      
-      <div style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:10px; padding:16px;">
-        <h3 style="margin:0 0 6px; font-size:18px; color:var(--w4-brand);">Website</h3>
-        <a href="https://w4trc.org" style="color:var(--w4-ink); text-decoration:underline;">w4trc.org</a>
-      </div>
-      <div style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:10px; padding:16px;">
-        <h3 style="margin:0 0 6px; font-size:18px; color:var(--w4-brand);">Region & Focus</h3>
-        <div>Tri-Cities area • Public service • Education • Portable ops</div>
-      </div>
-      <div style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:10px; padding:16px;">
-        <h3 style="margin:0 0 6px; font-size:18px; color:var(--w4-brand);">Get Involved</h3>
-        <div>Visitors welcome at meetings, events, and nets</div>
-      </div>
-    </div>
+<!-- ACTIVITIES -->
+<div style="padding:34px 26px 0;">
+<p style="margin:0 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:#f5a524;">Get on the air</p><h2 style="margin:0 0 18px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">What we do</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px;">
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:10px;">
+<img src="https://w4trc.org/images/qrz/card_field_day.jpg" alt="Club members operating under the pavilion at Field Day 2026" style="display:block;width:100%;height:auto;border-radius:10px;">
+<div style="padding:14px 10px 10px;">
+<h3 style="margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:700;color:#ffffff;">Field Day</h3>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.55;color:#a3abba;">Summer and winter, operating outdoors with visitors welcome.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/events/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">Events &rarr;</a></p>
+</div>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:10px;">
+<img src="https://w4trc.org/images/qrz/card_special_events.jpg" alt="Members operating a special event station" style="display:block;width:100%;height:auto;border-radius:10px;">
+<div style="padding:14px 10px 10px;">
+<h3 style="margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:700;color:#ffffff;">Special events</h3>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.55;color:#a3abba;">N4I from the historic Netherland Inn each year.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/posts/2026-n4i/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">N4I in 2026 &rarr;</a></p>
+</div>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:10px;">
+<img src="https://w4trc.org/images/qrz/card_activities.jpg" alt="A member operating a Parks on the Air activation" style="display:block;width:100%;height:auto;border-radius:10px;">
+<div style="padding:14px 10px 10px;">
+<h3 style="margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:700;color:#ffffff;">POTA and SOTA</h3>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.55;color:#a3abba;">Group outings to nearby parks and summits.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/activities/pota/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">Parks on the Air &rarr;</a></p>
+</div>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:10px;">
+<img src="https://w4trc.org/images/qrz/card_fox_hunting.jpg" alt="A truck at a club fox hunt" style="display:block;width:100%;height:auto;border-radius:10px;">
+<div style="padding:14px 10px 10px;">
+<h3 style="margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:700;color:#ffffff;">Fox hunts</h3>
+<p style="margin:0 0 10px;font-size:15px;line-height:1.55;color:#a3abba;">Find the hidden transmitters, every month. No license needed.</p>
+<p style="margin:0;font-size:15px;line-height:1.5;"><a href="https://w4trc.org/activities/fox-hunting/" target="_blank" style="color:#f5a524;font-weight:600;text-decoration:none;">Fox hunting &rarr;</a></p>
+</div>
+</div>
+</div>
+</div>
 
-    <!-- OFFICERS -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:22px auto;">
-      <h2 style="margin:0 0 12px; font-size:22px; border-left:4px solid var(--w4-accent); padding-left:10px;">Club Officers</h2>
+<!-- OFFICERS (2027) -->
+<div style="padding:34px 26px 0;">
+<p style="margin:0 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.4;letter-spacing:1.6px;text-transform:uppercase;color:#f5a524;">2027</p><h2 style="margin:0 0 18px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-0.5px;color:#ffffff;">Club officers</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;">
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:20px 12px;text-align:center;">
+<img src="https://w4trc.org/images/qrz/officer_n4jhc.jpg" alt="Joshua Carmack, N4JHC" width="92" height="92" style="display:block;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid #323a4a;">
+<p style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#ffffff;">Joshua Carmack</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;"><a href="https://www.qrz.com/db/N4JHC" target="_blank" style="color:#f5a524;text-decoration:none;">N4JHC</a></p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#a3abba;">President/Webmaster</p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:20px 12px;text-align:center;">
+<img src="https://w4trc.org/images/qrz/officer_ko4dcd.jpg" alt="Justin Compton, KO4DCD" width="92" height="92" style="display:block;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid #323a4a;">
+<p style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#ffffff;">Justin Compton</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;"><a href="https://www.qrz.com/db/KO4DCD" target="_blank" style="color:#f5a524;text-decoration:none;">KO4DCD</a></p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#a3abba;">Vice President</p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:20px 12px;text-align:center;">
+<img src="https://w4trc.org/images/qrz/officer_w4bxl.jpg" alt="Rick Curtis, W4BXL" width="92" height="92" style="display:block;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid #323a4a;">
+<p style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#ffffff;">Rick Curtis</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;"><a href="https://www.qrz.com/db/W4BXL" target="_blank" style="color:#f5a524;text-decoration:none;">W4BXL</a></p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#a3abba;">Treasurer</p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:20px 12px;text-align:center;">
+<img src="https://w4trc.org/images/qrz/officer_n4xtt.jpg" alt="Seth Conkin, N4XTT" width="92" height="92" style="display:block;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid #323a4a;">
+<p style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#ffffff;">Seth Conkin</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;"><a href="https://www.qrz.com/db/N4XTT" target="_blank" style="color:#f5a524;text-decoration:none;">N4XTT</a></p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#a3abba;">Secretary</p>
+</div>
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:20px 12px;text-align:center;">
+<img src="https://w4trc.org/images/qrz/officer_kq4ccp.jpg" alt="Matt Babler, KQ4CCP" width="92" height="92" style="display:block;width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid #323a4a;">
+<p style="margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#ffffff;">Matt Babler</p>
+<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;"><a href="https://www.qrz.com/db/KQ4CCP" target="_blank" style="color:#f5a524;text-decoration:none;">KQ4CCP</a></p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#a3abba;">Repeater Trustee</p>
+</div>
+</div>
+</div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px;">
-        <!-- Officer card (duplicate and edit as needed) -->
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px; text-align:center;">
-          <img src="https://w4trc.org/images/officers/n4jhc.jpg" alt="President/Webmaster" style="width:90px; height:90px; border-radius:999px; object-fit:cover; margin-bottom:8px; border:2px solid rgba(255,255,255,.08);">
-          <div style="font-weight:700;">Joshua Carmack</div>
-          <div style="color:var(--w4-ink-muted); font-size:15px;">N4JHC</div>
-          <div style="font-size:14px; color:var(--w4-ink-muted); margin-top:2px;">President/Webmaster</div>
-        </div>
+<!-- CONTACT AND FOOTER -->
+<div style="padding:34px 26px 30px;">
+<div style="background-color:#0d1321;border:1px solid #202736;border-radius:16px;box-sizing:border-box;padding:26px 24px 16px;background-image:linear-gradient(120deg,rgba(245,165,36,.16),rgba(245,165,36,0) 55%);">
+<h2 style="margin:0 0 6px;font-size:23px;line-height:1.3;font-weight:700;color:#ffffff;">New to ham radio, or new to the area?</h2>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#a3abba;">Say hello on the repeater or send us a message. We can pair you with a mentor.</p>
+<div>
+<a href="https://w4trc.org/contact/" target="_blank" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.2;font-weight:600;text-decoration:none;background-color:#f5a524;border:1px solid #f5a524;color:#1a1204;">Contact the club</a>
+<a href="https://w4trc.org/learn/" target="_blank" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.2;font-weight:600;text-decoration:none;background-color:#111827;border:1px solid #4b5568;color:#ffffff;">Start here</a>
+<a href="https://w4trc.org/gallery/" target="_blank" style="display:inline-block;margin:0 8px 10px 0;padding:12px 20px;border-radius:999px;font-size:15px;line-height:1.2;font-weight:600;text-decoration:none;background-color:#111827;border:1px solid #4b5568;color:#ffffff;">Photo gallery</a>
+</div>
+</div>
+<p style="margin:22px 0 0;text-align:center;font-size:13px;line-height:1.5;color:#8b94a5;">Kingsport Amateur Radio Club &bull; W4TRC &bull; Kingsport, Tennessee</p>
+</div>
 
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px; text-align:center;">
-          <img src="https://w4trc.org/images/officers/ko4dcd.png" alt="Vice President" style="width:90px; height:90px; border-radius:999px; object-fit:cover; margin-bottom:8px; border:2px solid rgba(255,255,255,.08);">
-          <div style="font-weight:700;">Justin Compton</div>
-          <div style="color:var(--w4-ink-muted); font-size:15px;">KO4DCD</div>
-          <div style="font-size:14px; color:var(--w4-ink-muted); margin-top:2px;">Vice President</div>
-        </div>
-
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px; text-align:center;">
-          <img src="https://w4trc.org/images/officers/n4xtt.jpg" alt="Secretary" style="width:90px; height:90px; border-radius:999px; object-fit:cover; margin-bottom:8px; border:2px solid rgba(255,255,255,.08);">
-          <div style="font-weight:700;">Seth Conkin</div>
-          <div style="color:var(--w4-ink-muted); font-size:15px;">N4XTT</div>
-          <div style="font-size:14px; color:var(--w4-ink-muted); margin-top:2px;">Secretary</div>
-        </div>
-
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px; text-align:center;">
-          <img src="https://w4trc.org/images/officers/w4bxl.png" alt="Treasurer" style="width:90px; height:90px; border-radius:999px; object-fit:cover; margin-bottom:8px; border:2px solid rgba(255,255,255,.08);">
-          <div style="font-weight:700;">Rick Curtis</div>
-          <div style="color:var(--w4-ink-muted); font-size:15px;">W4BXL</div>
-          <div style="font-size:14px; color:var(--w4-ink-muted); margin-top:2px;">Treasurer</div>
-        </div>
-        
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px; text-align:center;">
-          <img src="https://w4trc.org/images/officers/kq4ccp.jpg" alt="Repeater Trustee" style="width:90px; height:90px; border-radius:999px; object-fit:cover; margin-bottom:8px; border:2px solid rgba(255,255,255,.08);">
-          <div style="font-weight:700;">Matt Babler</div>
-          <div style="color:var(--w4-ink-muted); font-size:15px;">KQ4CCP</div>
-          <div style="font-size:14px; color:var(--w4-ink-muted); margin-top:2px;">Repeater Trustee</div>
-        </div>
-
-        <!-- Add more cards as needed (e.g., Activities, Repeater Trustee, Webmaster) -->
-      </div>
-      <!-- Optional note under officers -->
-      <p style="margin:12px 0 0; color:var(--w4-ink-muted); font-size:14px;">
-        See <a href="https://w4trc.org" style="color:var(--w4-ink); text-decoration:underline;">w4trc.org</a> for the most up-to-date roster.
-      </p>
-    </section>
-
-    <!-- WEEKLY NETS -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:16px auto;">
-      <h2 style="margin:0 0 8px; font-size:22px; border-left:4px solid var(--w4-accent); padding-left:10px;">Weekly Nets</h2>
-      <p style="margin:0 0 10px;">
-        <strong>Sunday Evening Net</strong> -- 8:30 p.m. local on the <strong>W4TRC 146.970 MHz</strong> repeater (−600 kHz, <strong>123.0 Hz</strong> tone).
-        Announcements include club news and activities, test sessions, swap info, and more.
-        First Sundays often include a 2-meter simplex net afterward (frequency announced on-air).
-      </p>
-    </section>
-
-    <!-- MEETINGS -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:16px auto;">
-      <h2 style="margin:0 0 8px; font-size:22px; border-left:4px solid var(--w4-accent); padding-left:10px;">Club Meetings</h2>
-      <p style="margin:0;">
-        We meet regularly in Kingsport, TN. Prospective members and visitors are encouraged to attend.
-        For the current schedule and location, visit <a href="https://w4trc.org" style="color:var(--w4-ink); text-decoration:underline;">w4trc.org</a>.
-      </p>
-    </section>
-
-    <!-- REPEATERS -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:16px auto;">
-      <h2 style="margin:0 0 8px; font-size:22px; border-left:4px solid var(--w4-accent); padding-left:10px;">Repeaters</h2>
-      <ul style="margin:0; padding-left:18px;">
-        <li><strong>146.970 MHz</strong> (−0.600 MHz, 123.0 Hz tone) -- Primary club repeater • Sunday net</li>
-        <li><strong>443.325 MHz</strong> (+5.0 MHz, 123.0 Hz tone)</li>
-        
-      </ul>
-    </section>
-
-    <!-- ACTIVITIES -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:16px auto;">
-      <h2 style="margin:0 0 8px; font-size:22px; border-left:4px solid var(--w4-accent); padding-left:10px;">Activities & Events</h2>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; align-items:start;">
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px;">
-          <h3 style="margin:0 0 6px; font-size:18px; color:var(--w4-brand);">POTA / SOTA</h3>
-          <p style="margin:0;">Portable outings across regional parks and summits--great for new operators and veterans alike.</p>
-        </div>
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px;">
-          <h3 style="margin:0 0 6px; font-size:18px; color:var(--w4-brand);">Fox Hunts</h3>
-          <p style="margin:0;">Hands-on RF direction finding that builds practical skills--family-friendly and fun.</p>
-          <p style="margin:8px 0 0;"><a href="https://w4trc.org/fox-hunting" style="color:var(--w4-ink); text-decoration:underline;">More about Fox Hunting →</a></p>
-        </div>
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px;">
-          <h3 style="margin:0 0 6px; font-size:18px; color:var(--w4-brand);">Field Day</h3>
-          <p style="margin:0;">Operating outdoors, public outreach, and emergency preparedness practice.</p>
-        </div>
-        <div style="background:var(--w4-surface-2); border:1px solid var(--w4-border); border-radius:10px; padding:14px;">
-          <h3 style="margin:0 0 6px; font-size:18px; color:var(--w4-brand);">Special Events</h3>
-          <p style="margin:0;">Historic-site activations and community showcases highlighting radio’s past, present, and future.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- LICENSING -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:16px auto;">
-      <h2 style="margin:0 0 8px; font-size:22px; border-left:4px solid var(--w4-accent); padding-left:10px;">Licensing, Mentoring & Education</h2>
-      <p style="margin:0 0 8px;">
-        Interested in earning your license or upgrading? Our members can help with study resources, on-air practice, and equipment advice.
-        We announce local test sessions during our nets and on the club website.
-      </p>
-      <p style="margin:0;">Check <a href="https://w4trc.org" style="color:var(--w4-ink); text-decoration:underline;">w4trc.org</a> for upcoming sessions and learning opportunities.</p>
-    </section>
-
-    <!-- JOIN / CONTACT -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:16px auto;">
-      <h2 style="margin:0 0 8px; font-size:22px; border-left:4px solid var(--w4-accent); padding-left:10px;">Join Us</h2>
-      <p style="margin:0 0 8px;">
-        Whether you’re brand new or Extra-class, there’s a place for you at KARC. Come to a meeting, check in to a net, or stop by a portable event to say hello.
-      </p>
-      <ul style="margin:0; padding-left:18px;">
-        <li>Website: <a href="https://w4trc.org" style="color:var(--w4-ink); text-decoration:underline;">w4trc.org</a></li>
-        <li>Events & news: See our homepage and social links</li>
-        <li>Questions: Reach out via the contact form on our website</li>
-      </ul>
-    </section>
-
-    <!-- GALLERY SECTION (drop-in ready) -->
-    <section style="background:var(--w4-surface); border:1px solid var(--w4-border); border-radius:12px; padding:18px; max-width:1100px; margin:22px auto;">
-      <h2 style="margin:0 0 12px; border-left:4px solid #f59e0b; padding-left:10px;">Photo Gallery</h2>
-
-      <div class="w4-gallery" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; background:#111a2c; border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:14px;">
-
-        <!-- GALLERY ITEM - simple inline thumbnail linking to full image -->
-        <a href="https://w4trc.org/images/fieldday2023.jpg" target="_blank" style="display:block; cursor:pointer; text-decoration:none;">
-          <img src="https://w4trc.org/images/fieldday2023.jpg" alt="Field Day" style="width:100%; height:160px; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,.12); display:block;">
-          <figcaption style="padding:6px 4px; font-size:14px; color:rgba(229,231,235,.85); text-align:center;">Field Day setup at Warriors Path State Park</figcaption>
-        </a>
-
-        <!-- Duplicate items as needed - each thumbnail opens the full image in new tab -->
-        <a href="https://w4trc.org/images/activities/fox-hunting/20220320_154046_hu_e6975830e6efc8b2.jpg" target="_blank" style="display:block; cursor:pointer; text-decoration:none;">
-          <img src="https://w4trc.org/images/activities/fox-hunting/20220320_154046_hu_e6975830e6efc8b2.jpg" alt="Fox Hunt" style="width:100%; height:160px; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,.12); display:block;">
-          <figcaption style="padding:6px 4px; font-size:14px; color:rgba(229,231,235,.85); text-align:center;">Fox Hunt crew tracking the hidden transmitter</figcaption>
-        </a>
-
-        <a href="https://w4trc.org/images/activities/special-events/netherlandinn2025-01.jpeg" target="_blank" style="display:block; cursor:pointer; text-decoration:none;">
-          <img src="https://w4trc.org/images/activities/special-events/netherlandinn2025-01.jpeg" alt="Special Event" style="width:100%; height:160px; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,.12); display:block;">
-          <figcaption style="padding:6px 4px; font-size:14px; color:rgba(229,231,235,.85); text-align:center;">Operating N4I at the Historic Netherland Inn</figcaption>
-        </a>
-
-      </div>
-
-      <p style="margin-top:10px; font-size:14px; color:var(--w4-ink-muted); text-align:center;">
-        More photos available at <a href="https://w4trc.org/gallery" style="color:var(--w4-ink); text-decoration:underline;">w4trc.org/gallery</a>
-      </p>
-
-      <!-- INLINE LIGHTBOX BEHAVIOR removed: thumbnails now open full image in new tab (QRZ-safe, inline-only) -->
-    </section>
-
-
-    <!-- FOOTER -->
-    <div style="text-align:center; color:var(--w4-ink-muted); font-size:13px; padding:8px 4px;">
-      © 2026 Kingsport Amateur Radio Club • W4TRC • Kingsport, Tennessee
-    </div>
-
-  </div>
 </div>
