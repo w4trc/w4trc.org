@@ -1,7 +1,7 @@
 ---
 name: "Tom Price"
 callsign: "KI4CVU"
-years: "-2026"
+years: "1953-2026"
 description: ""
 ---
 
